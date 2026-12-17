@@ -2,363 +2,116 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Youngin (Ian) Lyoo — AI systems that carry the work</title>
-<meta name="description" content="Youngin (Ian) Lyoo builds AI systems that carry the work and leave people the decisions: Artemis, Latebris, ZoomCheck, InvestMCP.">
-<link rel="canonical" href="https://ianlyoo.github.io/">
-<link rel="alternate" hreflang="en" href="https://ianlyoo.github.io/">
-<link rel="alternate" hreflang="ko" href="https://ianlyoo.github.io/ko/">
-<link rel="alternate" hreflang="x-default" href="https://ianlyoo.github.io/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Youngin (Ian) Lyoo">
-<meta property="og:title" content="Youngin (Ian) Lyoo — AI systems that carry the work">
-<meta property="og:description" content="Youngin (Ian) Lyoo builds AI systems that carry the work and leave people the decisions: Artemis, Latebris, ZoomCheck, InvestMCP.">
-<meta property="og:url" content="https://ianlyoo.github.io/">
-<meta property="og:image" content="https://ianlyoo.github.io/assets/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="One white light crossing a dark hall of standing blades over still water.">
-<meta property="og:locale" content="en_US">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="assets/poster-wide.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
-<link rel="preload" as="image" href="assets/poster-narrow.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
-<link rel="preload" href="assets/hall-sans-en-2a5be3ce.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="modulepreload" href="assets/app.js">
-<script>document.documentElement.className='js'+(matchMedia('(pointer: coarse)').matches?' touch':'');</script>
-<style>@font-face{font-family:"Hall Sans";src:url(assets/hall-sans-en-2a5be3ce.woff2) format("woff2");font-weight:300 500;font-style:normal;font-display:swap}
-/* One Light: black is code value 0, one family (300–500), warm white at 92 % and 56 %, a thin HUD, a 1 px rail. */
-:root{
-  --fg:rgba(255,250,242,.92); --fg2:rgba(255,250,242,.56); --fg3:rgba(255,250,242,.3); --hair:rgba(255,250,242,.16);
-  --sans:"Hall Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --ez:cubic-bezier(.2,.7,.1,1);
-  --edge:clamp(18px,2.2vw,32px);
-  color-scheme:dark;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{background:#000;color:var(--fg);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
-  text-rendering:optimizeLegibility;-webkit-text-size-adjust:100%;font-feature-settings:"kern","calt"}
-/* the page never scrolls: a finger's drag belongs to the glide (pinch zoom stays the reader's), no pull-to-refresh */
-.js,.js body{touch-action:pinch-zoom;overscroll-behavior:none}
-:lang(ko){word-break:keep-all;line-break:strict}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-a{-webkit-tap-highlight-color:transparent}
-::selection{background:rgba(255,250,242,.88);color:#000}
-:focus-visible{outline:1px solid var(--fg);outline-offset:5px;border-radius:2px}
-.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
-.ar{display:inline-block;margin-left:.3em;font-size:.82em;opacity:.7;transform:translateY(-.05em)}
-.skip{position:fixed;left:var(--edge);top:-80px;z-index:30;padding:9px 14px;background:#000;border:1px solid var(--hair);font-size:13px}
-.skip:focus{top:var(--edge)}
-
-/* ---------------------------------------------------------------- the stage: poster first, the canvas over it */
-.stage{position:fixed;inset:0;overflow:hidden;background:#000}
-.poster,.poster img,.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.poster img{object-fit:cover;opacity:0;animation:poster-up 1s .3s var(--ez) forwards,poster-drift 60s 1.3s linear forwards}
-@keyframes poster-up{to{opacity:1}}
-@keyframes poster-drift{to{transform:scale(1.05)}}
-.stage canvas{opacity:0}
-.stage canvas.cut{pointer-events:none}   /* the frame a cut dissolves from (boot.js), over the live canvas */
-.live .poster{visibility:hidden}
-
-/* ---------------------------------------------------------------- the HUD */
-.hud{position:fixed;left:0;right:0;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;
-  padding:var(--edge) var(--edge) 0;font-size:13px;letter-spacing:.01em;pointer-events:none}
-.hud>*{pointer-events:auto}
-.who{font-weight:450;color:var(--fg);opacity:0;visibility:hidden}
-.tools{display:flex;align-items:center;gap:20px}
-.lang{color:var(--fg2);transition:color .3s}
-.lang:hover{color:var(--fg)}
-.sound{display:grid;place-items:center;width:32px;height:32px;margin:-6px -6px -6px 0;color:rgba(255,250,242,.8);transition:color .3s}
-.sound:hover{color:var(--fg)}
-.sound svg{width:20px;height:12px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;overflow:visible;filter:drop-shadow(0 0 3px rgba(0,0,0,.8))}
-/* the same five bars, low and muted while the sound is off, rising to their height when it plays */
-.sound .wave{transform-box:fill-box;transform-origin:center;transform:scaleY(.6);opacity:.8;vector-effect:non-scaling-stroke;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .4s}
-.sound[aria-pressed=true] .wave{transform:none;opacity:1}
-.js .hud .tools{opacity:0;transition:opacity 1.2s var(--ez)}
-.js.ready .hud .tools{opacity:1}
-
-/* the rail: one tick per stop, the comet as a dot */
-.rail{position:fixed;z-index:10;right:calc(var(--edge) - 6px);top:22vh;bottom:22vh;width:15px}
-.js .rail{opacity:0;visibility:hidden;transition:opacity 1.2s var(--ez),visibility 0s 1.2s}
-.js .rail.on{opacity:1;visibility:visible;transition:opacity 1.2s var(--ez)}
-.js .rail.on.idle{opacity:.3}          /* after two idle seconds (hud.mjs) */
-.rail::before{content:"";position:absolute;right:7px;top:0;bottom:0;width:1px;background:var(--hair)}
-.rail ol{list-style:none;position:absolute;inset:0}
-.rail li{position:absolute;right:0;top:calc(var(--p) * 100%);width:15px;height:15px;margin-top:-7px}
-.rail a{position:absolute;inset:0}
-.rail a::after{content:"";position:absolute;right:4px;top:7px;width:7px;height:1px;background:var(--fg3);transition:background .3s,width .3s}
-.rail a:hover::after,.rail a[aria-current=step]::after{background:var(--fg);width:9px}
-.rail .tip{position:absolute;right:22px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:12px;letter-spacing:.02em;color:var(--fg);
-  text-shadow:0 0 10px #000,0 0 2px #000;opacity:0;transition:opacity .3s;pointer-events:none}
-.rail a:hover .tip,.rail a:focus-visible .tip{opacity:1}
-.rail .dot{position:absolute;right:5px;top:0;width:5px;height:5px;margin-top:-2px;border-radius:50%;background:#fff;
-  box-shadow:0 0 6px 1px rgba(255,255,255,.55);will-change:transform;pointer-events:none}   /* over a tick, never in its way */
-
-/* ---------------------------------------------------------------- the beats: one block at a time, in the dark */
-.js main{position:fixed;inset:0;z-index:5;pointer-events:none}
-.js .beat{position:absolute;opacity:0;visibility:hidden}
-.js .beat.on{visibility:visible}
-/* the contrast guard: where even the best place the light leaves is lit, a local dark ground under the block, as dark
-   as its light asks (text.mjs veilOf, --veil): even over the lines and their margin, feathered out beyond them. It is
-   set before the block fades in, and fades with it. A callout's open What · Why · How paragraph has its own, from the
-   ground under it */
-.js .beat{isolation:isolate}
-.js .beat::before,.js .says::before{content:"";position:absolute;inset:-10px -16px;z-index:-1;pointer-events:none;display:none;border-radius:22px;
-  background:rgba(0,0,0,var(--veil,.6));box-shadow:0 0 40px 22px rgba(0,0,0,var(--veil,.6))}
-.js .beat.veil::before,.js .b-project[data-k] .says.veil::before{display:block}
-.beat:focus{outline:none}
-.js .beat a,.js .beat button{pointer-events:auto}
-
-.b-threshold{inset:0;text-align:center}
-.b-threshold .name{position:absolute;left:0;right:0;top:74%;font-weight:300;font-size:min(4.3vh,7.6vw);line-height:1;letter-spacing:.035em}
-.b-threshold .name span{display:inline-block;transform-origin:0 0;will-change:transform,filter,opacity}
-.b-threshold .role{position:absolute;left:0;right:0;top:79%;font-size:12px;letter-spacing:.16em;color:var(--fg2)}
-.b-threshold .said{position:absolute;left:var(--edge);right:var(--edge);top:83.5%;font-size:clamp(15px,2vh,18px);font-weight:300;letter-spacing:.01em;opacity:0}
-.prompt{position:absolute;left:0;right:0;top:92%;margin-top:-.75em;font-size:12px;letter-spacing:.14em;color:var(--fg)}
-.touch .prompt .act{font-size:0}
-.touch .prompt .act::after{content:attr(data-touch);font-size:12px}
-
-/* a soft dark halo keeps type legible where the dark it sits in is not perfectly black; the small type that sits on
-   the field's lights (the prompt, the look-back's names) takes a dense one */
-.b-line,.b-project,.sentence,.b-threshold{text-shadow:0 0 22px rgba(0,0,0,.55),0 0 3px rgba(0,0,0,.35)}
-.prompt,.tag{text-shadow:0 0 14px #000,0 0 4px #000,0 0 1px #000}
-/* a statement line is the film's voice: 30–34 px at 92 % white (CONSULT-4 §5), resolving from soft focus as it fades
-   in at the settle (text.mjs) */
-.b-line{width:min(15.5em,36vw);font-size:clamp(30px,3.6vh,34px);font-weight:300;line-height:1.3;letter-spacing:-.003em;color:var(--fg);text-wrap:pretty}
-.line .s,.say .s{display:inline-block}
-
-.b-project{width:min(25em,29vw)}   /* a label column beside its figure: it fits a side of the figure's bounds at 1440 */
-/* a project is a callout: the category in micro, the name at display size, its line, «View on GitHub ↗», What · Why ·
-   How, and under them the one that is open; opening one adds its paragraph below, so nothing above it moves */
-.b-project .kicker{font-size:12px;letter-spacing:.16em;color:rgba(255,250,242,.56)}
-.b-project h2{margin-top:.22em;font-weight:300;font-size:clamp(64px,7.6vh,72px);line-height:1;letter-spacing:-.012em;color:rgba(255,250,242,.96)}
-/* the project's links, at rest: its repository, then its film or page a step quieter */
-.b-project .view{margin-top:.5em;font-size:13px;letter-spacing:.02em}
-/* «View on GitHub»: a 44 px target whose hairline draws out from its start under the hand */
-.b-project .view a{position:relative;display:inline-flex;align-items:center;min-height:44px;color:var(--fg);white-space:nowrap}
-.b-project .view .gh::after{content:"";position:absolute;left:0;right:0;bottom:11px;height:1px;background:var(--fg);transform:scaleX(0);
-  transform-origin:0 50%;transition:transform .45s var(--ez)}
-.b-project .view .gh:hover::after,.b-project .view .gh:focus-visible::after{transform:scaleX(1)}
-.b-project .view .more{margin-left:22px;color:rgba(255,250,242,.74);transition:color .3s}
-.b-project .view .more:hover{color:var(--fg)}
-.b-project .lead,.says{font-size:clamp(20px,2.4vh,22px);font-weight:300;line-height:1.4}
-.b-project .lead{margin-top:.55em;color:rgba(255,250,242,.78)}
-.say:not(.on){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.says{position:relative}
-.says .say.on{padding-top:.5em;font-size:.86em;line-height:1.55;color:var(--fg)}
-.ctl{margin-top:.55em;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 22px;font-size:12px}
-.wwh{display:flex;gap:16px;color:var(--fg2)}
-.wwh button{padding:4px 0;letter-spacing:.02em;transition:color .3s}
-.wwh button:hover,.wwh button[aria-pressed=true]{color:var(--fg)}
-.wwh button[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
-.bloom{position:fixed;left:0;top:0;width:0;height:0;display:none}
-.bloom.live{display:block}
-
-.b-sofar{inset:0}
-.tags{list-style:none}
-.tag{position:absolute;left:0;top:0;font-size:13px;letter-spacing:.02em;white-space:nowrap;transform:translate(-50%,-100%);will-change:transform}
-.tag.sprig{font-size:12px;color:var(--fg2)}
-.tag .ar{opacity:.5}
-.more-gh{display:none}
-/* over a still picture the look-back is a list, placed like a stop's block (text.mjs) */
-.js .b-sofar.listed{inset:auto;width:min(24em,40vw)}
-.b-sofar.listed .tags{display:flex;flex-wrap:wrap;gap:6px 22px}
-.b-sofar.listed .tag{position:static;transform:none!important;visibility:visible!important;will-change:auto}
-.b-sofar.listed .more-gh{display:block;position:static;margin-top:.9em;font-size:13px;text-align:left}
-
-.b-sentence{inset:0}
-.sentence{position:absolute;left:50%;top:46%;width:min(23em,86vw);transform:translate(-50%,-50%);text-align:center;font-weight:300;
-  font-size:min(4.7vh,5.8vw);line-height:1.32;letter-spacing:.004em}
-.sentence.set{width:auto;white-space:nowrap}       /* the script chose the breaks (text.mjs, Amendment 1) */
-.sentence .w{display:inline-block;opacity:0;will-change:opacity,filter}
-.sentence .dot{display:inline-block;opacity:0}
-/* over a still picture: a veil where the ground under the lines is lit, left open around a plate's light that is
-   their full stop (text.mjs) */
-.js .sentence::before{content:"";position:absolute;inset:-1.1em -2em;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.2s var(--ez);
-  background:radial-gradient(closest-side,rgba(0,0,0,.72),rgba(0,0,0,.5) 60%,rgba(0,0,0,0))}
-.js[data-still=poster] .sentence::before{background:radial-gradient(closest-side,rgba(0,0,0,.86),rgba(0,0,0,.62) 60%,rgba(0,0,0,0))}
-.js .sentence.veil::before{opacity:1}
-.js .sentence.orb::before{-webkit-mask:radial-gradient(circle at calc(var(--ox) + 2em) calc(var(--oy) + 1.1em),transparent 26px,#000 60px);
-  mask:radial-gradient(circle at calc(var(--ox) + 2em) calc(var(--oy) + 1.1em),transparent 26px,#000 60px)}
-.out{position:absolute;left:0;right:0;top:78%;display:flex;justify-content:center;gap:24px;font-size:14px}
-/* the exits (text.mjs sets --g after the period): each a 44 px target, its hairline drawn out from its middle as it
-   comes up, brighter under the hand */
-.out a{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
-.js .out a{opacity:var(--g,0)}
-.js .out:not(.on) a{visibility:hidden}
-.out a::after{content:"";position:absolute;left:6px;right:6px;bottom:9px;height:1px;background:var(--fg3);transition:background .3s}
-.js .out a::after{transform:scaleX(var(--g,0))}
-.out a:hover::after,.out a:focus-visible::after{background:var(--fg)}
-.foot{position:absolute;left:var(--edge);right:var(--edge);top:94%;margin-top:-.75em;display:flex;justify-content:center;flex-wrap:wrap;
-  gap:2px 0;font-size:11px;letter-spacing:.06em;color:var(--fg2);opacity:0}
-.foot span+span:not(.sr)::before{content:"·";margin:0 .9em;color:var(--fg3)}
-
-/* ---------------------------------------------------------------- the phone: portrait rails, text low, the rail along the bottom */
-@media (max-aspect-ratio:1/1){
-  .b-threshold .name{top:66%}
-  .b-threshold .role{top:calc(66% + 4.6vh)}
-  .b-threshold .said{top:calc(66% + 9.4vh);font-size:clamp(15px,4.1vw,17px)}
-  .prompt{top:90%}
-  .rail{top:auto;left:var(--edge);right:var(--edge);bottom:calc(var(--edge) - 6px);width:auto;height:15px}
-  .rail::before{left:0;right:0;top:7px;bottom:auto;width:auto;height:1px}
-  .rail li{top:auto;left:calc(var(--p) * 100%);margin:0 0 0 -7px;width:15px;height:15px}
-  .rail a::after{right:auto;left:7px;top:4px;width:1px;height:7px}
-  .rail a:hover::after,.rail a[aria-current=step]::after{width:1px;height:9px}
-  .rail .tip{right:auto;top:auto;left:50%;bottom:20px;transform:translateX(-50%)}
-  .rail [data-side=start] .tip{left:0;transform:none}
-  .rail [data-side=end] .tip{left:auto;right:0;transform:none}
-  .rail .dot{right:auto;left:0;top:5px;margin:0 0 0 -2px}
-  .b-line,.b-project{width:auto}
-  .b-line{font-size:clamp(20px,5.4vw,22px);line-height:1.38}
-  .b-project h2{font-size:min(14.5vw,64px)}
-  .b-project .lead,.says{font-size:clamp(17px,4.6vw,20px)}
-  /* the links' 44 px targets reach over the rows above and below them rather than spacing them out, so the callout
-     fits the top band (9–30 %); What · Why · How stays on top where they meet */
-  .b-project .view a{margin:-13px 0}
-  .b-project .ctl{position:relative}
-  .tag.sprig{display:none}
-  .more-gh{display:block;position:absolute;left:0;right:0;bottom:calc(var(--edge) + 34px);text-align:center;font-size:13px}
-  .js .b-sofar.listed{width:86vw}
-  .sentence{top:43%;font-size:min(4.4vh,7vw)}
-  .out{top:72%}
-  .foot{flex-direction:column;align-items:center;top:90%}
-  .foot span+span:not(.sr)::before{content:none}
-}
-
-/* ---------------------------------------------------------------- reduced motion: the stills cross-fade, nothing travels */
-@media (prefers-reduced-motion:reduce){
-  .poster img{animation:poster-up .6s forwards}
-  .lang,.sound,.sound .wave,.wwh button,.rail a::after,.rail .tip,.out a::after,.b-project .view .gh::after{transition:none}
-  .js .out a::after{transform:none}
-}
-
-/* ---------------------------------------------------------------- without the script: a plain page over the poster */
-html:not(.js) body{min-height:100vh}
-html:not(.js) .stage{position:fixed;opacity:.35}
-html:not(.js) .poster img{opacity:1;animation:none}
-html:not(.js) .stage canvas,html:not(.js) .rail,html:not(.js) .bloom,html:not(.js) .sound{display:none}
-html:not(.js) .who{opacity:1;visibility:visible}
-html:not(.js) main{position:relative;z-index:5;max-width:36em;margin:0 auto;padding:18vh 24px 12vh;display:grid;gap:12vh}
-html:not(.js) .beat{position:static}
-html:not(.js) .b-threshold .name,html:not(.js) .b-threshold .role,html:not(.js) .b-threshold .said,html:not(.js) .prompt,html:not(.js) .sentence,html:not(.js) .out,html:not(.js) .foot{position:static;transform:none;margin:0}
-html:not(.js) .b-threshold{text-align:left}
-html:not(.js) .b-threshold .role{margin-top:1em}
-html:not(.js) .b-threshold .said{margin-top:1.4em;opacity:1}
-html:not(.js) .prompt,html:not(.js) .wwh,html:not(.js) .more-gh{display:none}
-html:not(.js) .say:not(.on){position:static;width:auto;height:auto;clip-path:none;white-space:normal;margin-top:.8em;font-size:.9em;color:var(--fg2)}
-html:not(.js) .tags{display:flex;flex-wrap:wrap;gap:8px 20px}
-html:not(.js) .tag{position:static;transform:none}
-html:not(.js) .sentence{text-align:left;width:auto}
-html:not(.js) .sentence .w,html:not(.js) .sentence .dot,html:not(.js) .out,html:not(.js) .foot{opacity:1}
-html:not(.js) .out{justify-content:flex-start;margin-top:2em}
-html:not(.js) .foot{justify-content:flex-start;margin-top:2em}
-/* the picture is still: one quiet line, by its cause (boot.js), at the foot on a desktop and under the HUD on a phone,
-   where the rail runs along the foot */
-.fallback{display:none}
-/* the notice of why the hall is still: in the HUD's band under the name, where every plate is dark stone (G7), and
-   only at the start: once the visitor moves on it steps away, so it never sits over a lit figure or a reflection */
-.js[data-still] .fallback{display:block;position:fixed;left:var(--edge);top:calc(var(--edge) + 30px);z-index:10;max-width:30em;font-size:12px;line-height:1.45;
-  color:var(--fg2);text-shadow:0 0 10px #000,0 0 2px #000;pointer-events:none;transition:opacity .6s}
-.js.moved .fallback{opacity:0}
-/* and on its own soft dark ground, as a callout's contrast guard, since a deep link can start on a plate lit up there */
-.js[data-still] .fallback{isolation:isolate}
-.js[data-still] .fallback::before{content:"";position:absolute;inset:-8px -14px;z-index:-1;border-radius:18px;
-  background:rgba(0,0,0,.6);box-shadow:0 0 32px 18px rgba(0,0,0,.6)}
-.fallback span{display:none}
-.js[data-still=reduce] .fallback [data-why=reduce],.js[data-still=plates] .fallback [data-why=plates],.js[data-still=poster] .fallback [data-why=poster]{display:inline}
-@media (max-aspect-ratio:1/1){
-  .js[data-still] .fallback{right:var(--edge);max-width:none;font-size:11px}
-}
-</style>
+<title>Attention by Youngin (Ian) Lyoo</title>
+<meta name="description" content="Where does human attention belong as AI grows more capable? Four projects by Youngin (Ian) Lyoo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='black' d='M0 0h32v32H0z'/%3E%3Cpath d='M0 29Q17 22 24 7Q23 22 0 29' fill='white'/%3E%3Ccircle cx='24' cy='7' r='4' fill='white'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" href="type/newsreader300.woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="flight.js"></script>
 </head>
 <body>
-<a class="skip" href="#artemis">Skip to the projects</a>
-<div class="stage" aria-hidden="true">
-  <picture class="poster"><source media="(max-aspect-ratio: 1/1)" srcset="assets/poster-narrow.webp"><img src="assets/poster-wide.webp" alt=""" fetchpriority="high" decoding="async"></picture>
-  <canvas></canvas>
-</div>
-<header class="hud">
-  <a class="who" href="#threshold" aria-label="Youngin (Ian) Lyoo, Back to the start">Youngin (Ian) Lyoo</a>
-  <div class="tools">
-    <a class="lang" href="ko/" hreflang="ko" lang="ko">한국어</a>
-    <button class="sound" type="button" aria-pressed="false" aria-label="Sound off" data-off="Sound off" data-on="Sound on"><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M2 4.5v3M6 2v8M10 3.5v5M14 1v10M18 4v4" class="wave"/></svg></button>
-  </div>
+<canvas aria-hidden="true"></canvas>
+<header>
+  <a href="#start" data-to="0" aria-label="Youngin (Ian) Lyoo, back to the beginning">Youngin <span>(Ian)</span> Lyoo</a>
+  <button type="button" id="sound" aria-pressed="false">
+    <svg aria-hidden="true" viewBox="0 0 24 20"><path d="M2 8v4M7 4v12M12 2v16M17 6v8M22 9v2"/></svg>
+    <span>Sound off</span>
+  </button>
 </header>
-<nav class="rail" aria-label="Journey"><ol><li style="--p:0" data-side="start"><a href="#threshold" data-i="0"><span class="tip">Start</span></a></li><li style="--p:0.08" data-side="start"><a href="#direction" data-i="1"><span class="tip">Direction</span></a></li><li style="--p:0.23" data-side="mid"><a href="#quiet" data-i="2"><span class="tip">The bottleneck</span></a></li><li style="--p:0.36" data-side="mid"><a href="#artemis" data-i="3"><span class="tip">Artemis</span></a></li><li style="--p:0.47" data-side="mid"><a href="#latebris" data-i="4"><span class="tip">Latebris</span></a></li><li style="--p:0.57" data-side="mid"><a href="#zoomcheck" data-i="5"><span class="tip">ZoomCheck</span></a></li><li style="--p:0.67" data-side="mid"><a href="#investmcp" data-i="6"><span class="tip">InvestMCP</span></a></li><li style="--p:0.8" data-side="mid"><a href="#sofar" data-i="7"><span class="tip">So far</span></a></li><li style="--p:1" data-side="end"><a href="#sentence" data-i="8"><span class="tip">The sentence</span></a></li></ol><i class="dot"></i></nav>
 <main>
-<section id="threshold" class="beat b-threshold" data-beat="threshold" tabindex="-1">
-  <h1 class="name"><span>Youngin (Ian) Lyoo</span></h1>
-  <p class="role">AI systems · multi-agent harnesses</p>
-  <p class="said">This light is attention. It moves on your yes.</p>
-  <p class="prompt"><span class="act" data-touch="Tap, or swipe">Press, or scroll</span></p>
+<section id="start">
+  <h1>My attention<br>leaves a mark.</h1>
+  <p>I build AI systems.</p>
+  <button type="button" data-to="1" id="begin"><span>Scroll to follow the light</span>
+    <svg aria-hidden="true" viewBox="0 0 16 30"><path d="M8 0v28m-6-6 6 6 6-6"/></svg>
+  </button>
 </section>
-<section id="direction" class="beat b-line" data-beat="direction" tabindex="-1"><p class="line"><span class="s">How do people go forward with superintelligence?</span> <span class="s">I build my answers.</span></p></section>
-<section id="quiet" class="beat b-line" data-beat="quiet" tabindex="-1"><p class="line"><span class="s">With many AI agents at work, a person’s attention becomes the bottleneck.</span></p></section>
-<section id="artemis" class="beat b-project" data-beat="artemis" aria-labelledby="artemis-h" tabindex="-1">
-  <p class="kicker">agent harness</p>
-  <h2 id="artemis-h">Artemis</h2>
-  <p class="say on lead" data-k="title"><span class="s">One lead,</span> <span class="s">a team of agents,</span> <span class="s">one ledger.</span></p>
-  <p class="view"><a class="gh" href="https://github.com/ianlyoo/artemis" target="_blank" rel="noopener" aria-label="View on GitHub: Artemis">View on GitHub<span class="ar" aria-hidden="true">↗</span></a><a class="more" href="https://youtu.be/Yxw6hL3c57o" target="_blank" rel="noopener" aria-label="Demo film: Artemis">Demo film<span class="ar" aria-hidden="true">↗</span></a></p>
-  <p class="ctl"><span class="wwh"><button type="button" data-k="what" aria-pressed="false">What</button><button type="button" data-k="why" aria-pressed="false">Why</button><button type="button" data-k="how" aria-pressed="false">How</button></span></p>
-  <div class="says">
-    <p class="say" data-k="what">A self-hosted home for AI agents. You talk to one lead; coding agents do the work on your own machine, inside your rules.</p>
-    <p class="say" data-k="why">Run several agents yourself and you become the bottleneck: every project in your head, approving things you did not read.</p>
-    <p class="say" data-k="how">Every project lives in one ledger, so another model can pick up where one stopped. A judge other than the worker checks each result; anything irreversible waits for your yes.</p>
-  </div>
-  <a class="bloom" href="https://github.com/ianlyoo/artemis" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
+<section id="culprit" class="project">
+  <a href="https://github.com/ianlyoo/culprit" target="_blank" rel="noopener noreferrer">
+    <h2>Culprit</h2>
+    <p>I can see where a run failed. Which step could have changed the outcome?</p>
+    <p>Culprit-9B reads the log and suggests which agent made the mistake and at which step.</p>
+    <span class="source">View on GitHub</span><span class="credit">Culprit authors</span>
+  </a>
 </section>
-<section id="latebris" class="beat b-project" data-beat="latebris" aria-labelledby="latebris-h" tabindex="-1">
-  <p class="kicker">location QA</p>
-  <h2 id="latebris-h">Latebris</h2>
-  <p class="say on lead" data-k="title"><span class="s">Play back a whole place,</span> <span class="s">not one coordinate.</span></p>
-  <p class="view"><a class="gh" href="https://github.com/ianlyoo/latebris" target="_blank" rel="noopener" aria-label="View on GitHub: Latebris">View on GitHub<span class="ar" aria-hidden="true">↗</span></a><a class="more" href="https://ianlyoo.github.io/latebris/" target="_blank" rel="noopener" aria-label="Project page: Latebris">Project page<span class="ar" aria-hidden="true">↗</span></a></p>
-  <p class="ctl"><span class="wwh"><button type="button" data-k="what" aria-pressed="false">What</button><button type="button" data-k="why" aria-pressed="false">Why</button><button type="button" data-k="how" aria-pressed="false">How</button></span></p>
-  <div class="says">
-    <p class="say" data-k="what">An Android tool that plays back a GPS position, a Wi-Fi scan and LTE cells from one preset, for testing location features on devices you own.</p>
-    <p class="say" data-k="why">A mock-GPS app changes one signal. Wi-Fi and cells still say where the phone really is, so an app that cross-checks them sees it in two places.</p>
-    <p class="say" data-k="how">An LSPosed module replays all three for the apps you pick. A six-step probe verifies it on Android 14 and 15 emulators; the docs list what defenders can still detect.</p>
-  </div>
-  <a class="bloom" href="https://github.com/ianlyoo/latebris" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
+<section id="zoomcheck" class="project reverse">
+  <a href="https://github.com/ianlyoo/zoomcheck" target="_blank" rel="noopener noreferrer">
+    <h2>ZoomCheck</h2>
+    <p>A radiology course had 150+ people on Zoom. My software left only the uncertain names for a person to check.</p>
+    <p>With ZoomCheck and a vision tool I built, three people ran sessions that used to take at least six.</p>
+    <span class="source">View on GitHub</span>
+  </a>
 </section>
-<section id="zoomcheck" class="beat b-project" data-beat="zoomcheck" aria-labelledby="zoomcheck-h" tabindex="-1">
-  <p class="kicker">Zoom attendance</p>
-  <h2 id="zoomcheck-h">ZoomCheck</h2>
-  <p class="say on lead" data-k="title"><span class="s">Six people’s watch,</span> <span class="s">now three.</span></p>
-  <p class="view"><a class="gh" href="https://github.com/ianlyoo/zoomcheck" target="_blank" rel="noopener" aria-label="View on GitHub: ZoomCheck">View on GitHub<span class="ar" aria-hidden="true">↗</span></a><a class="more" href="https://ianlyoo.github.io/zoomcheck/" target="_blank" rel="noopener" aria-label="Project page: ZoomCheck">Project page<span class="ar" aria-hidden="true">↗</span></a></p>
-  <p class="ctl"><span class="wwh"><button type="button" data-k="what" aria-pressed="false">What</button><button type="button" data-k="why" aria-pressed="false">Why</button><button type="button" data-k="how" aria-pressed="false">How</button></span></p>
-  <div class="says">
-    <p class="say" data-k="what">A Windows dashboard that matches an Excel roster against a live Zoom meeting and sends only the ambiguous names to a person.</p>
-    <p class="say" data-k="why">The Korean Society of Radiology’s course has 150+ live participants. Attendance and conduct took one staff member per 30: six or more people.</p>
-    <p class="say" data-k="how">With live matching and logging, and a vision tool I built for the course, the H2 2026 sessions ran with three: a lead, support, and attendance.</p>
-  </div>
-  <a class="bloom" href="https://github.com/ianlyoo/zoomcheck" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
+<section id="investmcp" class="project">
+  <a href="https://github.com/ianlyoo/investmcp" target="_blank" rel="noopener noreferrer">
+    <h2>InvestMCP</h2>
+    <p>I wanted an AI assistant that could read my accounts without ever touching my money.</p>
+    <p>I gave it 28 tools for research and account data. Every answer has a source and a time. It can’t trade.</p>
+    <span class="source">View on GitHub</span>
+  </a>
 </section>
-<section id="investmcp" class="beat b-project" data-beat="investmcp" aria-labelledby="investmcp-h" tabindex="-1">
-  <p class="kicker">MCP server</p>
-  <h2 id="investmcp-h">InvestMCP</h2>
-  <p class="say on lead" data-k="title"><span class="s">An assistant that reads the account,</span> <span class="s">never trades it.</span></p>
-  <p class="view"><a class="gh" href="https://github.com/ianlyoo/investmcp" target="_blank" rel="noopener" aria-label="View on GitHub: InvestMCP">View on GitHub<span class="ar" aria-hidden="true">↗</span></a></p>
-  <p class="ctl"><span class="wwh"><button type="button" data-k="what" aria-pressed="false">What</button><button type="button" data-k="why" aria-pressed="false">Why</button><button type="button" data-k="how" aria-pressed="false">How</button></span></p>
-  <div class="says">
-    <p class="say" data-k="what">Lets any MCP-capable AI assistant answer questions about your own brokerage and crypto-futures accounts, next to live market data and research.</p>
-    <p class="say" data-k="why">Useful only if it is safe: there is no order, transfer or withdrawal tool anywhere in the code.</p>
-    <p class="say" data-k="how">28 tools behind one auth boundary. Accounts are read only through official APIs, keys stay on your machine, and every answer carries its source and time.</p>
-  </div>
-  <a class="bloom" href="https://github.com/ianlyoo/investmcp" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
+<section id="artemis" class="project reverse">
+  <a href="https://github.com/ianlyoo/artemis" target="_blank" rel="noopener noreferrer">
+    <h2>Artemis</h2>
+    <p>With several AI agents at work, keeping up with them became a job of its own.</p>
+    <p>Now I talk to one lead. Agents share a ledger and check each other’s work. Irreversible decisions come back to me.</p>
+    <span class="source">View on GitHub</span>
+  </a>
 </section>
-<section id="sofar" class="beat b-sofar" data-beat="sofar" aria-label="So far" tabindex="-1">
-  <ul class="tags"><li class="tag" data-anchor="artemis"><a class="" href="https://github.com/ianlyoo/artemis" target="_blank" rel="noopener">Artemis<span class="ar" aria-hidden="true">↗</span></a></li><li class="tag" data-anchor="latebris"><a class="" href="https://github.com/ianlyoo/latebris" target="_blank" rel="noopener">Latebris<span class="ar" aria-hidden="true">↗</span></a></li><li class="tag" data-anchor="zoomcheck"><a class="" href="https://github.com/ianlyoo/zoomcheck" target="_blank" rel="noopener">ZoomCheck<span class="ar" aria-hidden="true">↗</span></a></li><li class="tag" data-anchor="investmcp"><a class="" href="https://github.com/ianlyoo/investmcp" target="_blank" rel="noopener">InvestMCP<span class="ar" aria-hidden="true">↗</span></a></li><li class="tag sprig" data-anchor="rulemolt"><a class="" href="https://github.com/ianlyoo/rulemolt" target="_blank" rel="noopener">rulemolt<span class="ar" aria-hidden="true">↗</span></a></li><li class="tag sprig" data-anchor="unprimed"><a class="" href="https://github.com/ianlyoo/unprimed" target="_blank" rel="noopener">unprimed<span class="ar" aria-hidden="true">↗</span></a></li><li class="tag sprig" data-anchor="clickseal"><a class="" href="https://github.com/ianlyoo/clickseal" target="_blank" rel="noopener">clickseal<span class="ar" aria-hidden="true">↗</span></a></li><li class="tag sprig" data-anchor="llm-eval-pipeline"><a class="" href="https://github.com/ianlyoo/llm-eval-pipeline" target="_blank" rel="noopener">llm-eval-pipeline<span class="ar" aria-hidden="true">↗</span></a></li></ul>
-  <p class="more-gh"><a class="" href="https://github.com/ianlyoo" target="_blank" rel="noopener">+4 on GitHub<span class="ar" aria-hidden="true">↗</span></a></p>
-</section>
-<section id="sentence" class="beat b-sentence" data-beat="sentence" tabindex="-1">
-  <p class="sentence" aria-label="We go forward with intelligence by letting go of the work, and never of the decision."><span aria-hidden="true"><span class="w">We</span> <span class="w">go</span> <span class="w">forward</span> <span class="w">with</span> <span class="w">intelligence</span> <span class="w">by</span> <span class="w">letting</span> <span class="w">go</span> <span class="w">of</span> <span class="w">the</span> <span class="w">work,</span> <span class="w">and</span> <span class="w">never</span> <span class="w">of</span> <span class="w">the</span> <span class="w">decision</span><span class="dot">.</span></span></p>
-  <p class="out"><a class="" href="https://github.com/ianlyoo" target="_blank" rel="noopener">GitHub<span class="ar" aria-hidden="true">↗</span></a><a class="" href="https://www.linkedin.com/in/younginlyoo/" target="_blank" rel="noopener">LinkedIn<span class="ar" aria-hidden="true">↗</span></a></p>
-  <footer class="foot"><span>Samsung SCPC 2026 AI Challenge · 10th of 640</span><span>Suwon, Korea</span><span>Open to internships</span><span class="sr">© 2026 Youngin (Ian) Lyoo</span></footer>
+<section id="end">
+  <p><span>Even with superintelligence,</span> <span>the decisions that move us forward</span> <span>must bear our fingerprints<span id="period">.</span></span></p>
+  <footer>
+    <a href="https://github.com/ianlyoo" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://www.linkedin.com/in/younginlyoo/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="#awards">Awards<svg aria-hidden="true" viewBox="0 0 24 20"><path d="M1 10h22m-7-7 7 7-7 7"/></svg></a>
+    <a href="#start" data-to="0">Begin again</a>
+  </footer>
 </section>
 </main>
-<p class="fallback" role="note"><span data-why="reduce">Your device asks for reduced motion, so the 3D space is shown as still renders.</span><span data-why="plates">Your browser could not run the 3D space, so it is shown as still renders.</span><span data-why="poster">Your browser could not load the 3D space, so it is shown as a single still.</span></p>
-<script type="module" src="assets/app.js"></script>
+<nav aria-label="Journey">
+  <button id="back" aria-label="Previous scene"><svg aria-hidden="true" viewBox="0 0 32 20"><path d="M31 10H1m8-8-8 8 8 8"/></svg></button>
+  <button id="next" aria-label="Continue"><svg aria-hidden="true" viewBox="0 0 32 20"><path d="M1 10h30m-8-8 8 8-8 8"/></svg></button>
+</nav>
+<article id="awards" aria-labelledby="award-title">
+  <div class="bar">
+    <a href="#end"><svg aria-hidden="true" viewBox="0 0 32 20"><path d="M31 10H1m8-8-8 8 8 8"/></svg>Back to the ending</a>
+  </div>
+  <div class="register">
+    <h1 id="award-title">Awards</h1>
+    <div class="entries">
+      <div>
+        <div class="result"><span>3rd place · Jinri Award</span><time datetime="2026-12">Dec 2026</time></div>
+        <h2>Buy the Dip</h2>
+        <p class="event">Korea University Startup Institute × Hashed<br>SuperWeek AI NATIVE Hackathon · Solo</p>
+        <p>I built Vooy to watch prices until your deadline. Tell it what you need and what you’ll pay. When the price drops to your target, Vooy can add the item to your cart.</p>
+        <a href="https://github.com/ianlyoo/ianlyoo#contests" target="_blank" rel="noopener noreferrer">Result on GitHub</a>
+        <a href="https://superweek2026.startupstation.co.kr/hackathon.html" target="_blank" rel="noopener noreferrer">Event</a>
+      </div>
+      <div id="qwen">
+        <div class="result"><span>Finalist</span><time datetime="2026-12">Dec 2026</time></div>
+        <h2>Build with Qwen</h2>
+        <p class="event">AutoRAG Hackathon · Open-source track · COEX, Seoul</p>
+        <p>The same number can appear twice in a PDF table. I built a tool that checks the row and column against the question and highlights the cell only when there’s one match.</p>
+        <a href="https://github.com/Marker-Inc-Korea/AutoRAG/pull/2383" target="_blank" rel="noopener noreferrer">My pull request</a>
+      </div>
+      <div>
+        <div class="result"><span>Team project award</span><time datetime="2023-01">Jan 2023</time></div>
+        <h2>LIKELION US × Hyundai CRADLE</h2>
+        <p class="event">Hackathon · Team</p>
+        <p>I designed and coded the user experience system for our team’s project.</p>
+      </div>
+      <div>
+        <div class="result"><span>10th · Public leaderboard, Round 1</span><time datetime="2026-07">Jul 2026</time></div>
+        <h2>Rule-based agent harness</h2>
+        <p class="event">Samsung SCPC AI Challenge · First qualifier · Solo</p>
+        <p>When you correct an AI, what should it do next? My rules use your correction, conversation history and safety signals to choose the next action without calling a language model.</p>
+        <a href="https://dacon.io/competitions/official/236730/codeshare/14188" target="_blank" rel="noopener noreferrer">My write-up</a>
+      </div>
+    </div>
+  </div>
+</article>
 </body>
 </html>
