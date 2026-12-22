@@ -203,7 +203,7 @@ export async function renderer(canvas){
    gl.bindFramebuffer(gl.FRAMEBUFFER,target.f)
    gl.viewport(0,0,target.w,target.h)
  }
- const coords=fetch('imprint.bin').then(r=>r.arrayBuffer())
+ const coords=fetch(new URL('imprint.bin',import.meta.url)).then(r=>r.arrayBuffer())
  const ridge=program(foil,edgeFragment),spark=program(fleck,particles.replaceAll('flux','radiance'))
  const walls=program(strata,nacre), leaves=program(passage,enamel)
  const shorelines=groundGrid(gl), horizon=program(ground,velvet)

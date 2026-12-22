@@ -10,11 +10,12 @@ const coarse=matchMedia('(pointer:coarse)')
 const play=scoreSound($('#sound'))
 const arrows='<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 16 16 2M4 2h12v12"/></svg>'
 document.querySelectorAll('.source,footer a[target],#awards a[target]').forEach(a=>a.insertAdjacentHTML('beforeend',arrows))
-if(coarse.matches)$('#begin span').textContent='Swipe to follow the light'
+if(coarse.matches)$('#begin span').textContent=$('#begin').dataset.swipe
 let inAwards=false
 let index=location.hash==='#awards'?5:Math.max(0,sections.findIndex(s=>s.id===location.hash.slice(1)))
 let p=index,start=p,began=0,duration=0,active=-1,clock=0,then=0
 let art,dirty=true,point=[0,0],focus=false
+$('.lang')?.addEventListener('click',e=>{e.currentTarget.hash=inAwards?'awards':sections[index].id})
 let move=[0,0],mouse=[0,0],hover=0,over=false
 function measure(){
   const mark=$('#period').getBoundingClientRect(),w=canvas.clientWidth,h=canvas.clientHeight
@@ -26,7 +27,7 @@ function stage(n){
   active=n
   sections.forEach((el,i)=>el.inert=i!==n)
   nav.inert=n<1||n>=5
-  if(!nav.inert)$('#next').setAttribute('aria-label',n===4?'Closing thought':'Continue to '+sections[n+1].querySelector('h2').textContent)
+  if(!nav.inert)$('#next').setAttribute('aria-label',n===4?nav.dataset.closing:nav.dataset.next.replace('{}',sections[n+1].querySelector('h2').textContent))
   if(n>=0&&focus){
     sections[n].querySelector('a,button')?.focus({preventScroll:true})
     focus=false
@@ -122,7 +123,7 @@ function awards(){
   const opening=location.hash==='#awards'
   if(!opening&&!inAwards)return
   inAwards=opening
-  document.title=opening?'Awards by Youngin (Ian) Lyoo':title
+  document.title=opening?$('#awards').dataset.title:title
   finger=null
   duration=0
   focus=false

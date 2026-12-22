@@ -7,7 +7,25 @@
 <meta name="color-scheme" content="dark">
 <title>Attention by Youngin (Ian) Lyoo</title>
 <meta name="description" content="Where does human attention belong as AI grows more capable? Four projects by Youngin (Ian) Lyoo.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='black' d='M0 0h32v32H0z'/%3E%3Cpath d='M0 29Q17 22 24 7Q23 22 0 29' fill='white'/%3E%3Ccircle cx='24' cy='7' r='4' fill='white'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://ianlyoo.github.io/">
+<link rel="alternate" hreflang="en" href="https://ianlyoo.github.io/">
+<link rel="alternate" hreflang="ko" href="https://ianlyoo.github.io/ko/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Youngin (Ian) Lyoo">
+<meta property="og:title" content="Attention by Youngin (Ian) Lyoo">
+<meta property="og:description" content="Where does human attention belong as AI grows more capable? Four projects by Youngin (Ian) Lyoo.">
+<meta property="og:url" content="https://ianlyoo.github.io/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:image" content="https://ianlyoo.github.io/sky/og-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A thin line of white light over black, beside the words: My attention leaves a mark.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Attention by Youngin (Ian) Lyoo">
+<meta name="twitter:description" content="Where does human attention belong as AI grows more capable? Four projects by Youngin (Ian) Lyoo.">
+<meta name="twitter:image" content="https://ianlyoo.github.io/sky/og-en.jpg">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preload" as="font" type="font/woff2" href="type/newsreader300.woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script type="module" src="flight.js"></script>
@@ -16,16 +34,19 @@
 <canvas aria-hidden="true"></canvas>
 <header>
   <a href="#start" data-to="0" aria-label="Youngin (Ian) Lyoo, back to the beginning">Youngin <span>(Ian)</span> Lyoo</a>
-  <button type="button" id="sound" aria-pressed="false">
-    <svg aria-hidden="true" viewBox="0 0 24 20"><path d="M2 8v4M7 4v12M12 2v16M17 6v8M22 9v2"/></svg>
-    <span>Sound off</span>
-  </button>
+  <div class="tools">
+    <a class="lang" href="ko/" hreflang="ko" lang="ko">한국어</a>
+    <button type="button" id="sound" aria-pressed="false" data-on="Sound on" data-off="Sound off">
+      <svg aria-hidden="true" viewBox="0 0 24 20"><path d="M2 8v4M7 4v12M12 2v16M17 6v8M22 9v2"/></svg>
+      <span>Sound off</span>
+    </button>
+  </div>
 </header>
 <main>
 <section id="start">
   <h1>My attention<br>leaves a mark.</h1>
   <p>I build AI systems.</p>
-  <button type="button" data-to="1" id="begin"><span>Scroll to follow the light</span>
+  <button type="button" data-to="1" id="begin" data-swipe="Swipe to follow the light"><span>Scroll to follow the light</span>
     <svg aria-hidden="true" viewBox="0 0 16 30"><path d="M8 0v28m-6-6 6 6 6-6"/></svg>
   </button>
 </section>
@@ -40,8 +61,8 @@
 <section id="zoomcheck" class="project reverse">
   <a href="https://github.com/ianlyoo/zoomcheck" target="_blank" rel="noopener noreferrer">
     <h2>ZoomCheck</h2>
-    <p>A radiology course had 150+ people on Zoom. My software left only the uncertain names for a person to check.</p>
-    <p>With ZoomCheck and a vision tool I built, three people ran sessions that used to take at least six.</p>
+    <p>A radiology course brings 150+ people to each Zoom session, 4,000+ so far. My software leaves only the uncertain names for a person to check.</p>
+    <p>With decision-model video parsing, my own engine and forecasting, three people now run what took at least six.</p>
     <span class="source">View on GitHub</span>
   </a>
 </section>
@@ -71,11 +92,11 @@
   </footer>
 </section>
 </main>
-<nav aria-label="Journey">
+<nav aria-label="Journey" data-next="Continue to {}" data-closing="Closing thought">
   <button id="back" aria-label="Previous scene"><svg aria-hidden="true" viewBox="0 0 32 20"><path d="M31 10H1m8-8-8 8 8 8"/></svg></button>
   <button id="next" aria-label="Continue"><svg aria-hidden="true" viewBox="0 0 32 20"><path d="M1 10h30m-8-8 8 8-8 8"/></svg></button>
 </nav>
-<article id="awards" aria-labelledby="award-title">
+<article id="awards" aria-labelledby="award-title" data-title="Awards by Youngin (Ian) Lyoo">
   <div class="bar">
     <a href="#end"><svg aria-hidden="true" viewBox="0 0 32 20"><path d="M31 10H1m8-8-8 8 8 8"/></svg>Back to the ending</a>
   </div>
@@ -83,32 +104,26 @@
     <h1 id="award-title">Awards</h1>
     <div class="entries">
       <div>
-        <div class="result"><span>3rd place · Jinri Award</span><time datetime="2026-12">Dec 2026</time></div>
+        <div class="result"><span>3rd place</span><time datetime="2026-12">Dec 2026</time></div>
         <h2>Buy the Dip</h2>
         <p class="event">Korea University Startup Institute × Hashed<br>SuperWeek AI NATIVE Hackathon · Solo</p>
-        <p>I built Vooy to watch prices until your deadline. Tell it what you need and what you’ll pay. When the price drops to your target, Vooy can add the item to your cart.</p>
+        <p>A shopping agent built on a quant-based demand forecasting model. Tell it what you need, what you’ll pay and by when. It watches the price and can add the item to your cart when it reaches your target.</p>
         <a href="https://github.com/ianlyoo/ianlyoo#contests" target="_blank" rel="noopener noreferrer">Result on GitHub</a>
         <a href="https://superweek2026.startupstation.co.kr/hackathon.html" target="_blank" rel="noopener noreferrer">Event</a>
       </div>
-      <div id="qwen">
-        <div class="result"><span>Finalist</span><time datetime="2026-12">Dec 2026</time></div>
-        <h2>Build with Qwen</h2>
-        <p class="event">AutoRAG Hackathon · Open-source track · COEX, Seoul</p>
-        <p>The same number can appear twice in a PDF table. I built a tool that checks the row and column against the question and highlights the cell only when there’s one match.</p>
-        <a href="https://github.com/Marker-Inc-Korea/AutoRAG/pull/2383" target="_blank" rel="noopener noreferrer">My pull request</a>
-      </div>
       <div>
-        <div class="result"><span>Team project award</span><time datetime="2023-01">Jan 2023</time></div>
-        <h2>LIKELION US × Hyundai CRADLE</h2>
-        <p class="event">Hackathon · Team</p>
-        <p>I designed and coded the user experience system for our team’s project.</p>
-      </div>
-      <div>
-        <div class="result"><span>10th · Public leaderboard, Round 1</span><time datetime="2026-07">Jul 2026</time></div>
+        <div class="result"><span>10th place</span><time datetime="2026-07">Jul 2026</time></div>
         <h2>Rule-based agent harness</h2>
-        <p class="event">Samsung SCPC AI Challenge · First qualifier · Solo</p>
+        <p class="event">Samsung SCPC AI Challenge · Solo</p>
         <p>When you correct an AI, what should it do next? My rules use your correction, conversation history and safety signals to choose the next action without calling a language model.</p>
         <a href="https://dacon.io/competitions/official/236730/codeshare/14188" target="_blank" rel="noopener noreferrer">My write-up</a>
+      </div>
+      <div id="qwen">
+        <div class="result"><span>Finalist</span><time datetime="2026-12">Dec 2026</time></div>
+        <h2>Exact-cell highlighting for AutoRAG</h2>
+        <p class="event">Build with Qwen: AutoRAG Hackathon<br>Open Source Contribution track · COEX, Seoul</p>
+        <p>One number can sit in two cells of a PDF table. My pull request outlines the cell a citation points to only after local code checks it against the PDF’s own text and the question, and abstains otherwise.</p>
+        <a href="https://github.com/Marker-Inc-Korea/AutoRAG/pull/2383" target="_blank" rel="noopener noreferrer">My pull request</a>
       </div>
     </div>
   </div>

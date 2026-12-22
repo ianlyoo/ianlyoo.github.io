@@ -3,9 +3,11 @@
 /* Hallmark · waive 7b · absolute black · The owner specified pure black and one white light. */
 @font-face{font-family:News;src:url(type/newsreader300.woff2);font-display:swap;font-weight:300}
 @font-face{font-family:DM;src:url(type/dmsans400.woff2);font-display:swap;font-weight:400}
+@font-face{font-family:KoSerif;src:url(type/ko-serif300.woff2);font-display:swap;font-weight:300;unicode-range:U+1100-11FF,U+3000-303F,U+3130-318F,U+AC00-D7A3}
+@font-face{font-family:KoSans;src:url(type/ko-sans400.woff2);font-display:swap;font-weight:400;unicode-range:U+1100-11FF,U+3000-303F,U+3130-318F,U+AC00-D7A3}
 :root{
  --ink:#000;--paper:#f4f2ef;--dim:#c4c6ca;--gold:#eddabe;--smoke:#84878b;
- --body:DM,sans-serif;--title:News,serif;
+ --body:DM,KoSans,sans-serif;--title:News,KoSerif,serif;
  --pad:clamp(24px,3.8vw,84px);
  --top:max(env(safe-area-inset-top),3svh);--bottom:max(env(safe-area-inset-bottom),3svh);
  background:var(--ink);color:var(--paper);font:400 16px/1.5 var(--body);
@@ -25,6 +27,10 @@ header,nav{position:fixed;z-index:3;left:var(--pad);right:var(--pad);display:fle
 header{top:var(--top)}
 header a{gap:.28em}
 header a span{color:var(--dim)}
+.tools{display:flex;align-items:center;gap:clamp(20px,2.2vw,40px)}
+.tools .lang{color:var(--dim)}
+:lang(ko){word-break:keep-all;line-break:strict}
+.keep{white-space:nowrap}
 header a,button,nav a{pointer-events:auto}
 #sound,nav{display:none}
 .live #sound,.live nav{display:flex}
@@ -81,6 +87,7 @@ p{color:var(--dim);font-size:clamp(17px,1.32vw,26px);letter-spacing:-.018em}
  section{padding:0 7.5%}
  #start p{font-size:min(4.3vw,23px)}
  h1{font-size:min(14.8vw,10dvh)}
+ #start h1:lang(ko){font-size:min(12.4vw,9dvh)}
  #start{padding-top:15.5dvh}
  .project,.project.reverse{align-items:flex-start;justify-content:flex-start;padding-top:55dvh}
  #end{padding-top:6dvh}

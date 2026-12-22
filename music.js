@@ -46,7 +46,7 @@ export function scoreSound(button){
    ctx.resume()
    on=!on
    button.setAttribute('aria-pressed',on)
-   button.querySelector('span').textContent=on?'Sound on':'Sound off'
+   button.querySelector('span').textContent=button.dataset[on?'on':'off']
    master.gain.setTargetAtTime(on?.46:0,ctx.currentTime,on?.46:.07)
  })
  document.addEventListener('visibilitychange',()=>{
