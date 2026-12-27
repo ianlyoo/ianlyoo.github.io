@@ -27,18 +27,30 @@
 <meta name="twitter:image" content="https://ianlyoo.github.io/sky/og-ko.jpg">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="preload" as="font" type="font/woff2" href="../type/newsreader300.woff2" crossorigin>
-<link rel="stylesheet" href="../style.css">
-<script type="module" src="../flight.js"></script>
+<link rel="stylesheet" href="../way/style.css">
+<link rel="modulepreload" href="../way/optics.js">
+<link rel="modulepreload" href="../way/space.js">
+<link rel="modulepreload" href="../way/score.js">
+<link rel="modulepreload" href="../way/light.js">
+<link rel="modulepreload" href="../way/merge.js">
+<link rel="modulepreload" href="../way/heavens.js">
+<link rel="modulepreload" href="../way/figures.js">
+<link rel="modulepreload" href="../way/relief.js">
+<link rel="modulepreload" href="../way/music.js">
+<link rel="modulepreload" href="../weaving.js">
+<script>if(self.WebGL2RenderingContext&&self.structuredClone)document.documentElement.className='lit boot'</script>
+<script type="module" src="../way/flight.js" onerror="document.documentElement.className=''"></script>
 </head>
 <body>
 <canvas aria-hidden="true"></canvas>
 <header>
   <a href="#start" data-to="0" aria-label="유영인, 처음으로">유영인 <span>Ian Lyoo</span></a>
   <div class="tools">
-    <a class="lang" href="../" hreflang="en" lang="en">English</a>
-    <button type="button" id="sound" aria-pressed="false" data-on="소리 켜짐" data-off="소리 꺼짐">
+    <a class="short" href="#experience">경력</a>
+    <div class="langs" role="group" aria-label="언어"><a class="lang" href="../" hreflang="en" aria-label="영어 (EN)">EN</a><span aria-current="true">KO</span></div>
+    <button type="button" id="sound" aria-pressed="true" data-on="소리 켜짐" data-off="소리 꺼짐">
       <svg aria-hidden="true" viewBox="0 0 24 20"><path d="M2 8v4M7 4v12M12 2v16M17 6v8M22 9v2"/></svg>
-      <span>소리 꺼짐</span>
+      <span>소리 켜짐</span>
     </button>
   </div>
 </header>
@@ -87,6 +99,7 @@
   <footer>
     <a href="https://github.com/ianlyoo" target="_blank" rel="noopener noreferrer">GitHub</a>
     <a href="https://www.linkedin.com/in/younginlyoo/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="#experience">경력<svg aria-hidden="true" viewBox="0 0 24 20"><path d="M1 10h22m-7-7 7 7-7 7"/></svg></a>
     <a href="#awards">수상<svg aria-hidden="true" viewBox="0 0 24 20"><path d="M1 10h22m-7-7 7 7-7 7"/></svg></a>
     <a href="#start" data-to="0">처음으로</a>
   </footer>
@@ -96,36 +109,109 @@
   <button id="back" aria-label="이전 장면"><svg aria-hidden="true" viewBox="0 0 32 20"><path d="M31 10H1m8-8-8 8 8 8"/></svg></button>
   <button id="next" aria-label="계속"><svg aria-hidden="true" viewBox="0 0 32 20"><path d="M1 10h30m-8-8 8 8-8 8"/></svg></button>
 </nav>
-<article id="awards" aria-labelledby="award-title" data-title="수상 · 유영인">
+<article id="record" aria-label="경력, 학력, 수상, 보안 연구" data-title="경력과 수상 · 유영인">
   <div class="bar">
-    <a href="#end"><svg aria-hidden="true" viewBox="0 0 32 20"><path d="M31 10H1m8-8-8 8 8 8"/></svg>엔딩으로 돌아가기</a>
+    <a id="leave" href="#end" data-end="엔딩으로 돌아가기" data-way="여정으로 돌아가기"><svg aria-hidden="true" viewBox="0 0 32 20"><path d="M31 10H1m8-8-8 8 8 8"/></svg><span>엔딩으로 돌아가기</span></a>
   </div>
   <div class="register">
-    <h1 id="award-title">수상</h1>
+  <div class="leaf">
+    <div class="chapters" role="navigation" aria-label="차례">
+      <a href="#experience">경력</a>
+      <a href="#education">학력</a>
+      <a href="#awards">수상</a>
+      <a href="#security">보안 연구</a>
+    </div>
     <div class="entries">
-      <div>
+    <div class="chapter" id="experience">
+      <h2>경력</h2>
+      <div class="entry">
+        <div class="result"><span>Account Operations 인턴</span><span>2026년 12월 – 현재</span></div>
+        <h3>Appier</h3>
+        <p>입사 1주 만에 한국과 미국·EMEA 어카운트를 전담하게 됐어요. 클라이언트가 원하는 것에 맞춰 AI 알고리즘을 최적화해요.</p>
+        <p>팀의 캠페인 소재 세팅 전체를 시스템 여섯 개에 걸쳐 자동화하는 일도 혼자 하고 있어요.</p>
+        <p>제 규칙 엔진은 팀의 2026년 요청을 코드만으로 전부 처리하고, 민감한 데이터는 외부 LLM에 넣지 않아요.</p>
+      </div>
+      <div class="entry">
+        <div class="result"><span>클라우드 자동화 엔지니어 · 계약직</span><span>2026년 7월 – 10월</span></div>
+        <h3>컨빈인</h3>
+        <p>의학 학회에 오는 교수 수백 명의 초청, 일정, 숙박 연락을 자동화하고 석 달 동안 실제로 운영했어요.</p>
+        <p>부서 운영 효율이 45% 이상 올랐고, 여럿이 나누던 조율을 이제 한 명이 맡아요.</p>
+        <p>환자 개인정보 문제로 멈췄던 의학회 AI 프로젝트도 다시 시작했어요. 로컬 모델이 개인정보를 먼저 가린 다음 상용 모델이 분석해요.</p>
+      </div>
+      <div class="entry">
+        <div class="result"><span>AI 워크플로우 자동화 엔지니어</span><span>2023년 9월 – 2024년 2월</span></div>
+        <h3>프리랜서</h3>
+        <p>중소기업 업무 자동화 프로젝트를 여러 건 맡았고, 가벼운 사내 ERP도 처음부터 만들었어요.</p>
+      </div>
+    </div>
+    <div class="chapter" id="education">
+      <h2>학력</h2>
+      <div class="entry">
+        <div class="result"><span>컴퓨터공학 학사</span><span>2028년 6월 졸업 예정</span></div>
+        <h3>University of California, Irvine</h3>
+      </div>
+      <div class="entry">
+        <div class="result"><span>컴퓨터공학 교환학생</span><span>2024년 1학기</span></div>
+        <h3>한양대학교</h3>
+        <p>이후 병역을 마치고 컨빈인에 합류했어요.</p>
+      </div>
+    </div>
+    <div class="chapter" id="awards">
+      <h2>수상</h2>
+      <div class="entry">
         <div class="result"><span>3위</span><time datetime="2026-12">2026년 12월</time></div>
-        <h2>저점매수</h2>
+        <h3>저점매수</h3>
         <p class="event">고려대 스타트업연구원 × Hashed<br>SuperWeek AI NATIVE 해커톤 · 개인</p>
         <p>퀀트 기반 수요 예측 모델을 적용한 자동화 쇼핑 에이전트예요. 필요한 물건과 낼 수 있는 값, 기한을 알려 주면 가격을 지켜보다가 목표가에 닿을 때 장바구니에 담아 줘요.</p>
         <a href="https://github.com/ianlyoo/ianlyoo#contests" target="_blank" rel="noopener noreferrer">GitHub 기록</a>
         <a href="https://superweek2026.startupstation.co.kr/hackathon.html" target="_blank" rel="noopener noreferrer">행사</a>
       </div>
-      <div>
+      <div class="entry">
         <div class="result"><span>10위</span><time datetime="2026-07">2026년 7월</time></div>
-        <h2>규칙 기반 에이전트 하네스</h2>
+        <h3>규칙 기반 에이전트 하네스</h3>
         <p class="event">삼성 대학생 프로그래밍 챌린지(SCPC) AI 챌린지 · 개인</p>
         <p>AI의 실수를 바로잡아 주면, AI는 다음에 무엇을 해야 할까요? 제 규칙은 사용자의 정정, 대화 기록, 안전 신호를 보고 언어 모델을 부르지 않고 다음 행동을 골라요.</p>
         <a href="https://dacon.io/competitions/official/236730/codeshare/14188" target="_blank" rel="noopener noreferrer">풀이 글</a>
       </div>
-      <div id="qwen">
+      <div class="entry" id="qwen">
         <div class="result"><span>본선 진출</span><time datetime="2026-12">2026년 12월</time></div>
-        <h2>AutoRAG 표 셀 하이라이트</h2>
+        <h3>AutoRAG 표 셀 하이라이트</h3>
         <p class="event">Build with Qwen: AutoRAG 해커톤<br>오픈소스 기여 트랙 · 서울 코엑스</p>
         <p>PDF 표에는 같은 숫자가 두 칸에 나올 수 있어요. 제 풀 리퀘스트는 인용이 가리키는 셀을 PDF 원문과 질문에 맞춰 코드로 확인한 뒤에 표시하고, 확인되지 않으면 표시하지 않아요.</p>
         <a href="https://github.com/Marker-Inc-Korea/AutoRAG/pull/2383" target="_blank" rel="noopener noreferrer">풀 리퀘스트</a>
       </div>
+      <div class="entry">
+        <div class="result"><span>본선 진출</span><time datetime="2026-12">2026년 12월</time></div>
+        <h3>오늘밤 열까</h3>
+        <p class="event">서울경제진흥원<br>서울 야간경제 활성화 해커톤</p>
+        <p>오늘 밤 식당 문을 몇 시까지 열어 둘까요? 오는 길의 손님이 미리 주문하면, 사장님은 선주문 금액과 연장 손익, 추가 주문 확률을 보고 마감 시각을 정해요.</p>
+        <a href="https://github.com/ianlyoo/tonight-open" target="_blank" rel="noopener noreferrer">GitHub에서 보기</a>
+        <a href="https://aifactory.space/ko/competitions/9320" target="_blank" rel="noopener noreferrer">행사</a>
+      </div>
+      <div class="entry">
+        <div class="result"><span>연구 보고서</span><time datetime="2026-12">2026년 12월</time></div>
+        <h3>Rogue AI: Early Warning &amp; Attribution</h3>
+        <p class="event">Apart Research 해커톤</p>
+        <p>AI 에이전트가 움직였을 때 시작한 쪽은 사람일까요, 다른 에이전트일까요, 정해 둔 시계일까요? 멀티 에이전트를 한 달 동안 실제로 운영한 기록으로, 타이밍만 보고 원인을 가려내는 방법을 검증했어요.</p>
+        <a href="https://apartresearch.com/sprints/agent-attribution-2026" target="_blank" rel="noopener noreferrer">행사</a>
+      </div>
+      <div class="entry">
+        <div class="result"><span>팀 수상</span><time datetime="2023-01">2023년 1월</time></div>
+        <h3>LIKELION US × Hyundai CRADLE 해커톤</h3>
+        <p>팀 프로젝트의 사용자 경험 시스템을 설계하고 구현했어요.</p>
+      </div>
     </div>
+    <div class="chapter" id="security">
+      <h2>보안 연구</h2>
+      <div class="entry">
+        <div class="result"><span>위치 기능 QA와 탐지 연구</span><span>2026년 4월 – 11월</span></div>
+        <h3>Latebris</h3>
+        <p>앱은 휴대폰이 알려 주는 위치를 얼마나 믿어도 될까요? Latebris는 저장해 둔 GPS 위치와 <span class="keep">Wi-Fi</span> 스캔, LTE 기지국 정보를 테스트할 앱 안에서 함께 재생해요. 방어하는 쪽이 이걸 어떻게 알아챌 수 있는지도 정리해 뒀어요.</p>
+        <a href="https://github.com/ianlyoo/latebris" target="_blank" rel="noopener noreferrer">GitHub에서 보기</a>
+      </div>
+    </div>
+    </div>
+  </div>
   </div>
 </article>
 </body>

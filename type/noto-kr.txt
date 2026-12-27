@@ -1,4 +1,4 @@
-Korean subsets: ko-serif300.woff2 is Noto Serif KR (weight 300 instance) and ko-sans400.woff2 is Noto Sans KR (weight 400 instance), both cut to the characters of /ko/.
+Korean subsets: ko-serif300.woff2 is Noto Serif KR (weight 300 instance) and ko-sans400.woff2 is Noto Sans KR (weight 400 instance), both cut to the characters the page sets in them.
 
 Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'
 

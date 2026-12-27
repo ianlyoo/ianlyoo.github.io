@@ -27,18 +27,30 @@
 <meta name="twitter:image" content="https://ianlyoo.github.io/sky/og-en.jpg">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preload" as="font" type="font/woff2" href="type/newsreader300.woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script type="module" src="flight.js"></script>
+<link rel="stylesheet" href="way/style.css">
+<link rel="modulepreload" href="way/optics.js">
+<link rel="modulepreload" href="way/space.js">
+<link rel="modulepreload" href="way/score.js">
+<link rel="modulepreload" href="way/light.js">
+<link rel="modulepreload" href="way/merge.js">
+<link rel="modulepreload" href="way/heavens.js">
+<link rel="modulepreload" href="way/figures.js">
+<link rel="modulepreload" href="way/relief.js">
+<link rel="modulepreload" href="way/music.js">
+<link rel="modulepreload" href="weaving.js">
+<script>if(self.WebGL2RenderingContext&&self.structuredClone)document.documentElement.className='lit boot'</script>
+<script type="module" src="way/flight.js" onerror="document.documentElement.className=''"></script>
 </head>
 <body>
 <canvas aria-hidden="true"></canvas>
 <header>
   <a href="#start" data-to="0" aria-label="Youngin (Ian) Lyoo, back to the beginning">Youngin <span>(Ian)</span> Lyoo</a>
   <div class="tools">
-    <a class="lang" href="ko/" hreflang="ko" lang="ko">한국어</a>
-    <button type="button" id="sound" aria-pressed="false" data-on="Sound on" data-off="Sound off">
+    <a class="short" href="#experience">Experience</a>
+    <div class="langs" role="group" aria-label="Language"><span aria-current="true">EN</span><a class="lang" href="ko/" hreflang="ko" aria-label="Korean (KO)">KO</a></div>
+    <button type="button" id="sound" aria-pressed="true" data-on="Sound on" data-off="Sound off">
       <svg aria-hidden="true" viewBox="0 0 24 20"><path d="M2 8v4M7 4v12M12 2v16M17 6v8M22 9v2"/></svg>
-      <span>Sound off</span>
+      <span>Sound on</span>
     </button>
   </div>
 </header>
@@ -87,6 +99,7 @@
   <footer>
     <a href="https://github.com/ianlyoo" target="_blank" rel="noopener noreferrer">GitHub</a>
     <a href="https://www.linkedin.com/in/younginlyoo/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="#experience">Experience<svg aria-hidden="true" viewBox="0 0 24 20"><path d="M1 10h22m-7-7 7 7-7 7"/></svg></a>
     <a href="#awards">Awards<svg aria-hidden="true" viewBox="0 0 24 20"><path d="M1 10h22m-7-7 7 7-7 7"/></svg></a>
     <a href="#start" data-to="0">Begin again</a>
   </footer>
@@ -96,36 +109,109 @@
   <button id="back" aria-label="Previous scene"><svg aria-hidden="true" viewBox="0 0 32 20"><path d="M31 10H1m8-8-8 8 8 8"/></svg></button>
   <button id="next" aria-label="Continue"><svg aria-hidden="true" viewBox="0 0 32 20"><path d="M1 10h30m-8-8 8 8-8 8"/></svg></button>
 </nav>
-<article id="awards" aria-labelledby="award-title" data-title="Awards by Youngin (Ian) Lyoo">
+<article id="record" aria-label="Experience, education, awards and security research" data-title="Experience and awards by Youngin (Ian) Lyoo">
   <div class="bar">
-    <a href="#end"><svg aria-hidden="true" viewBox="0 0 32 20"><path d="M31 10H1m8-8-8 8 8 8"/></svg>Back to the ending</a>
+    <a id="leave" href="#end" data-end="Back to the ending" data-way="Back to the journey"><svg aria-hidden="true" viewBox="0 0 32 20"><path d="M31 10H1m8-8-8 8 8 8"/></svg><span>Back to the ending</span></a>
   </div>
   <div class="register">
-    <h1 id="award-title">Awards</h1>
+  <div class="leaf">
+    <div class="chapters" role="navigation" aria-label="Contents">
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#awards">Awards</a>
+      <a href="#security">Security research</a>
+    </div>
     <div class="entries">
-      <div>
+    <div class="chapter" id="experience">
+      <h2>Experience</h2>
+      <div class="entry">
+        <div class="result"><span>Account Operations Intern</span><span>Dec 2026 – Present</span></div>
+        <h3>Appier</h3>
+        <p>Within my first week I was running client accounts in Korea and US/EMEA, tuning the AI algorithms to what each client wants.</p>
+        <p>Now I’m automating the team’s campaign creative setup on my own, end to end across six systems.</p>
+        <p>My rules handle every request in the team’s 2026 dataset in code alone, and sensitive data never reaches an outside LLM.</p>
+      </div>
+      <div class="entry">
+        <div class="result"><span>Cloud Automation Engineer · Contract</span><span>Jul – Oct 2026</span></div>
+        <h3>ConveneIn</h3>
+        <p>I automated invitations, scheduling and lodging for hundreds of medical-conference faculty and ran it in production for three months.</p>
+        <p>Department efficiency is up 45%+, and one person now runs the coordination several used to split.</p>
+        <p>I also restarted a medical society’s AI project that had stalled over patient privacy: a local model masks the data before a commercial model reads it.</p>
+      </div>
+      <div class="entry">
+        <div class="result"><span>AI Workflow Automation Engineer</span><span>Sep 2023 – Feb 2024</span></div>
+        <h3>Freelance</h3>
+        <p>I delivered workflow automation for small and mid-sized businesses and built a lightweight internal ERP from scratch.</p>
+      </div>
+    </div>
+    <div class="chapter" id="education">
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="result"><span>BS, Computer Engineering</span><span>Expected Jun 2028</span></div>
+        <h3>University of California, Irvine</h3>
+      </div>
+      <div class="entry">
+        <div class="result"><span>Exchange Student, Computer Science</span><span>Spring 2024</span></div>
+        <h3>Hanyang University</h3>
+        <p>Then I completed my military service in Korea and joined ConveneIn.</p>
+      </div>
+    </div>
+    <div class="chapter" id="awards">
+      <h2>Awards</h2>
+      <div class="entry">
         <div class="result"><span>3rd place</span><time datetime="2026-12">Dec 2026</time></div>
-        <h2>Buy the Dip</h2>
+        <h3>Buy the Dip</h3>
         <p class="event">Korea University Startup Institute × Hashed<br>SuperWeek AI NATIVE Hackathon · Solo</p>
         <p>A shopping agent built on a quant-based demand forecasting model. Tell it what you need, what you’ll pay and by when. It watches the price and can add the item to your cart when it reaches your target.</p>
         <a href="https://github.com/ianlyoo/ianlyoo#contests" target="_blank" rel="noopener noreferrer">Result on GitHub</a>
         <a href="https://superweek2026.startupstation.co.kr/hackathon.html" target="_blank" rel="noopener noreferrer">Event</a>
       </div>
-      <div>
+      <div class="entry">
         <div class="result"><span>10th place</span><time datetime="2026-07">Jul 2026</time></div>
-        <h2>Rule-based agent harness</h2>
+        <h3>Rule-based agent harness</h3>
         <p class="event">Samsung SCPC AI Challenge · Solo</p>
         <p>When you correct an AI, what should it do next? My rules use your correction, conversation history and safety signals to choose the next action without calling a language model.</p>
         <a href="https://dacon.io/competitions/official/236730/codeshare/14188" target="_blank" rel="noopener noreferrer">My write-up</a>
       </div>
-      <div id="qwen">
+      <div class="entry" id="qwen">
         <div class="result"><span>Finalist</span><time datetime="2026-12">Dec 2026</time></div>
-        <h2>Exact-cell highlighting for AutoRAG</h2>
+        <h3>Exact-cell highlighting for AutoRAG</h3>
         <p class="event">Build with Qwen: AutoRAG Hackathon<br>Open Source Contribution track · COEX, Seoul</p>
         <p>One number can sit in two cells of a PDF table. My pull request outlines the cell a citation points to only after local code checks it against the PDF’s own text and the question, and abstains otherwise.</p>
         <a href="https://github.com/Marker-Inc-Korea/AutoRAG/pull/2383" target="_blank" rel="noopener noreferrer">My pull request</a>
       </div>
+      <div class="entry">
+        <div class="result"><span>Finalist</span><time datetime="2026-12">Dec 2026</time></div>
+        <h3>Tonight Open</h3>
+        <p class="event">Seoul Business Agency<br>Seoul Night Economy Hackathon</p>
+        <p>How late should a restaurant stay open tonight? Guests on their way order ahead. The owner sees the total, the profit or loss of staying open and the odds of one more order, then sets the closing time.</p>
+        <a href="https://github.com/ianlyoo/tonight-open" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+        <a href="https://aifactory.space/ko/competitions/9320" target="_blank" rel="noopener noreferrer">Event</a>
+      </div>
+      <div class="entry">
+        <div class="result"><span>Research report</span><time datetime="2026-12">Dec 2026</time></div>
+        <h3>Rogue AI: Early Warning &amp; Attribution</h3>
+        <p class="event">Apart Research hackathon</p>
+        <p>When an AI agent acts, what started it: a person, another agent or its own clock? I tested causal-timing attribution on a month of real multi-agent operations.</p>
+        <a href="https://apartresearch.com/sprints/agent-attribution-2026" target="_blank" rel="noopener noreferrer">Event</a>
+      </div>
+      <div class="entry">
+        <div class="result"><span>Team award</span><time datetime="2023-01">Jan 2023</time></div>
+        <h3>LIKELION US × Hyundai CRADLE Hackathon</h3>
+        <p>I designed and coded the user experience system of our team’s project.</p>
+      </div>
     </div>
+    <div class="chapter" id="security">
+      <h2>Security research</h2>
+      <div class="entry">
+        <div class="result"><span>Location QA and spoofing detection</span><span>Apr – Nov 2026</span></div>
+        <h3>Latebris</h3>
+        <p>How far should an app trust the location a phone reports? Latebris replays a saved GPS position, <span class="keep">Wi-Fi</span> scan and LTE cells inside the app under test, and documents how a defender can detect it.</p>
+        <a href="https://github.com/ianlyoo/latebris" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+      </div>
+    </div>
+    </div>
+  </div>
   </div>
 </article>
 </body>
