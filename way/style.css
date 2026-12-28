@@ -3,8 +3,8 @@
 /* Hallmark · waive 7b · absolute black · The owner specified pure black and one white light. */
 @font-face{font-family:News;src:url(../type/newsreader300.woff2);font-display:swap;font-weight:300}
 @font-face{font-family:DM;src:url(../type/dmsans400.woff2);font-display:swap;font-weight:400}
-@font-face{font-family:KoSerif;src:url(../type/ko-serif300.woff2);font-display:swap;font-weight:300;unicode-range:U+1100-11FF,U+3000-303F,U+3130-318F,U+AC00-D7A3}
-@font-face{font-family:KoSans;src:url(../type/ko-sans400.woff2);font-display:swap;font-weight:400;unicode-range:U+1100-11FF,U+3000-303F,U+3130-318F,U+AC00-D7A3}
+@font-face{font-family:KoSerif;src:url(../type/ko-serif300.woff2?3);font-display:swap;font-weight:300;unicode-range:U+1100-11FF,U+3000-303F,U+3130-318F,U+AC00-D7A3}
+@font-face{font-family:KoSans;src:url(../type/ko-sans400.woff2?3);font-display:swap;font-weight:400;unicode-range:U+1100-11FF,U+3000-303F,U+3130-318F,U+AC00-D7A3}
 :root{
  --ink:#000;--paper:#f4f2ef;--dim:#c4c6ca;--gold:#eddabe;--smoke:#84878b;
  --body:DM,KoSans,sans-serif;--title:News,KoSerif,serif;
@@ -58,7 +58,7 @@ section{position:relative;height:100dvh;display:flex;flex-direction:column;align
 .live section{position:fixed;inset:0;height:auto;pointer-events:none}
 .live section a,.live section button{pointer-events:auto}
 /* Words that drift do so between the pixels, not from one to the next. */
-.live section>:not(button,footer,a),.live .project>:first-child>*{will-change:transform,opacity}
+.live section>:not(button,footer,div),.live .project>div>*{will-change:transform,opacity}
 .live section[inert],.live nav[inert]{visibility:hidden}
 .live section[inert] *,.live nav[inert] *{pointer-events:none}
 #start{justify-content:flex-start;padding-top:32dvh}
@@ -68,18 +68,18 @@ p{color:var(--dim);font-size:clamp(17px,1.32vw,26px);letter-spacing:-.018em}
 .live #begin{display:flex}
 #begin svg{height:28px;animation:ask 2.8s ease-in-out infinite}
 @keyframes ask{50%{transform:translateY(5px)}}
-.project a{display:block;width:min(32vw,52dvh);max-width:620px}
+.project>div{width:min(32vw,52dvh);max-width:620px}
 .project h2{font-size:min(6.3vw,10dvh);margin-left:-.04em;margin-bottom:.2em}
 .project p{font-size:clamp(16px,min(1.35vw,2.2dvh),27px);max-width:34ch;text-wrap:pretty}
 .project p+p{margin-top:.85em}
 .source,footer a{font-size:clamp(14px,1.1vw,20px);color:var(--paper)}
-.source{display:inline-flex;align-items:center;gap:.7em;margin-top:clamp(20px,4dvh,48px)}
+.source{gap:.7em;margin-top:clamp(20px,4dvh,48px);min-height:0;position:relative}
+/* wide enough for a finger, without moving the words */
+.source::before{content:"";position:absolute;inset:-13px -14px}
 .credit{font-size:max(14px,.92em);color:#dcdee1;margin-left:1.35em;white-space:nowrap}
 .source svg,footer svg,.entry svg{width:1.1em;height:1.1em;transition:transform .45s}
-.project a:hover svg,footer a[target]:hover svg,.entry a:hover svg{transform:translate(2px,-2px)}
+.source:hover svg,footer a[target]:hover svg,.entry a:hover svg{transform:translate(2px,-2px)}
 .project.reverse{align-items:flex-end}
-.live .project a::after{position:absolute;content:"";width:46%;height:76%;top:11%;right:6%;border-radius:48%}
-.live .reverse a::after{left:6%;right:auto}
 #end{text-align:center;align-items:center;padding:18dvh 5% 0}
 #end p{font:300 min(4.3vw,6.8dvh)/1.12 var(--title);letter-spacing:-.026em;color:var(--paper);text-wrap:balance}
 #end p>span{display:block}
@@ -93,7 +93,7 @@ p{color:var(--dim);font-size:clamp(17px,1.32vw,26px);letter-spacing:-.018em}
  section{padding:0 7.5%}
  #start p{font-size:min(4.3vw,23px)}
  h1{font-size:min(14.8vw,10dvh)}
- #start h1:lang(ko){font-size:min(12.4vw,9dvh)}
+ #start h1:lang(ko){font-size:min(12.2vw,9dvh)}
  #start{padding-top:15.5dvh}
  .project,.project.reverse{align-items:flex-start;justify-content:flex-start;padding-top:55dvh}
  #end{padding-top:6dvh}
@@ -102,13 +102,13 @@ p{color:var(--dim);font-size:clamp(17px,1.32vw,26px);letter-spacing:-.018em}
  #end footer a:last-child{margin:0}
  #end footer a[href^="#"]:not([data-to]),#end footer::after{order:1}
  #end footer::after{content:"";flex-basis:100%}
- .project a{width:100%;max-width:unset}
+ .project>div{width:100%;max-width:unset}
  .project h2{font-size:min(14vw,7.4dvh);margin-bottom:.12em}
  .project p{font-size:clamp(16px,min(4.35vw,2.22dvh),25px);max-width:38ch;line-height:1.4}
  .project p+p{margin-top:.5em}
  .source{margin-top:1.05em}
- .live .project a::after{inset:11% 4% auto;width:92%;height:42%}
  #end p{font-size:min(8vw,5.35dvh);line-height:1.14}
+ #end p:lang(ko){font-size:min(6.9vw,5.35dvh);line-height:1.2}
 }
 @media(aspect-ratio < 1) and (max-height:760px), (min-aspect-ratio: .69) and (aspect-ratio < 1){
  .project h2{font-size:6.5dvh}
@@ -122,7 +122,7 @@ p{color:var(--dim);font-size:clamp(17px,1.32vw,26px);letter-spacing:-.018em}
  #start{padding-top:21vh}
  h1{font-size:11.5dvh}
  p{font-size:15px}
- .project a{width:41vw}
+ .project>div{width:41vw}
  .project p{font-size:clamp(13px,3.55dvh,16px);max-width:none;line-height:1.34}
  .project p+p{margin-top:.4em}
  .source{margin-top:.5em}
@@ -132,7 +132,7 @@ p{color:var(--dim);font-size:clamp(17px,1.32vw,26px);letter-spacing:-.018em}
 }
 /* Where the way cannot be drawn, every place is a picture of it. */
 html:not(.lit) section{background:var(--still,none) center/cover no-repeat}
-html:not(.lit) canvas{visibility:hidden}
+html:not(.lit) canvas{opacity:0}
 html:not(.lit) #start{--still:url(sky/desktop-start.webp)}
 html:not(.lit) #culprit{--still:url(sky/desktop-culprit.webp)}
 html:not(.lit) #zoomcheck{--still:url(sky/desktop-zoomcheck.webp)}

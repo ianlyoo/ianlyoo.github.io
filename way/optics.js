@@ -1,9 +1,9 @@
-import {space} from './space.js'
+import {space} from './space.js?2'
 import {film,sky,motes,mote} from './heavens.js'
 import {foil,fleck,edgeFragment} from './relief.js'
-import {follow,plain,lifted,seatOf,sizeOf,clamp,ease,mix} from './score.js'
+import {follow,plain,lifted,sizeOf,clamp,ease,mix} from './score.js'
 import {figure} from './figures.js'
-import {lantern,tail,grain,round,glide,beside,chase,lap,leave} from './light.js'
+import {lantern,tail,grain,round,glide,beside,chase,lap,leave} from './light.js?2'
 import {plane,put,ring,shares,wander,dawn,strike} from './merge.js'
 const common=`
 precision highp float;
@@ -272,8 +272,8 @@ export async function renderer(canvas,place=0){
    // The print hangs in the space. As the eye passes, it grows, turns and is left behind.
    const lift=Math.sin(t*.17)*.024,by=Math.max(.2,row[25]),unit=beat?15:p<1?portrait?8.5:13:9
    const hung=portrait?[-.018,.159*Y]:[.227*Math.min(1.9,X),0],seat=portrait?[-.018,.344*high]:[.285,-.01]
-   let pose=[row[23]+(hung[0]-seat[0])/by,row[24]+(hung[1]-seat[1])/by,(portrait?.537:.485)/by,.29+lift+.5*(1-by)]
-   let lens=[-.27,.3+lift*3-.35*(1-by),.46,.42]
+   const hangs=(r,by)=>[[r[23]+(hung[0]-seat[0])/by,r[24]+(hung[1]-seat[1])/by,(portrait?.537:.485)/by,.29+lift+.5*(1-by)],[-.27,.3+lift*3-.35*(1-by),.46,.42]]
+   let [pose,lens]=hangs(row,by)
    // before all that dust the print shines a little stronger than on black
    const glow=portrait?1.9:1.5
    let light=p<1&&row[25]>.2?glow*row[33]*ease(2.7,6.3,t):0,stand=by
@@ -296,44 +296,51 @@ export async function renderer(canvas,place=0){
    }
    // Where the light is sent: round the thing we look at, along the way of the clip, or through the last scene, whose sentence it signs.
    const eyeOf=r=>({right:r.slice(0,3),up:r.slice(3,6),ahead:r.slice(6,9),trip:r.slice(9,12),reach:r[12]}),eye=eyeOf(row)
-   const place=record?6:resting?Math.round(p):-1
+   const place=record?6:resting?Math.round(p):-1,onward=p===last.p?last.onward??1:p<last.p?-1:1,turn=k=>6.2832/(lap[k]??16)
    if(place>=0){
-     if(stay.n!==place||still)stay={n:place,a:still?1.3:(last.p??p)>place&&last.p<5?leave[place]:0,since:still?t-9:t}
-     else stay.a+=dt*6.2832/(lap[place]??16)
+     // whoever comes back finds it going round the other way, as it came
+     const back=last.p>place&&last.p<5
+     if(stay.n!==place||still)stay={n:place,way:back?-1:1,a:still?1.3:back?leave[place]:0,since:still?t-9:t}
+     else stay.a+=stay.way*dt*turn(place)
    }else stay={}
    if(record)stay.s=stay.s&&!still?chase(stay.s,record.at,dt):[...record.at,0,0]
-   const near_=(k,a)=>k===6?beside(a,stay.s,record.down,slim):k===0?glide(a,pose,lens,t,unit):k===5?[...point,15]:round(k,a,X,Y)
+   const near_=(k,a,s=0,[o,l]=[pose,lens])=>k===6?beside(a,stay.s,record.down,slim):k===0?glide(a,o,l,t-s,unit):k===5?[...point,15]:round(k,a,X,Y)
    const flown=m=>{const r=clip.row(m);return {at:[r[13]*wide,r[14]*high,r[22]],eye:eyeOf(r)}}
-   const aim=place>=0?s=>({at:near_(place,stay.a-s*6.2832/(lap[place]??16))}):s=>{
-     const m=moment-s
+   const aim=place>=0?s=>({at:near_(place,stay.a-stay.way*s*turn(place),s)}):s=>{
+     const m=moment-s*onward
      if(!clip){
        // no pictures: from one thing to the next through the stars
-       const f=clamp(p-s/T-Math.floor(p)),i=Math.floor(p),a=near_(i,leave[i]),b=i<4?near_(i+1,0):[...point,15],k=ease(.2,.95,f),u=Math.sin(Math.PI*f)
+       const f=clamp(p-s*onward/T-Math.floor(p)),i=Math.floor(p),a=near_(i,leave[i]),b=i<4?near_(i+1,0):[...point,15],k=ease(.2,.95,f),u=Math.sin(Math.PI*f)
        return {at:[mix(a[0],b[0],k)+.16*u*(i%2?1:-1),mix(a[1],b[1],k)-.10*Math.sin(6.2832*f),mix(a[2],b[2],k)+26*u*u]}
      }
      if(beat&&m>=dawn){
-       const r=clip.row(m),[x,y,z]=put(plane(r,X,Y),wander(m)),k=ease(11.1,12.5,m)
+       const h=Math.min(m,T),r=clip.row(h),[x,y,z]=put(plane(r,X,Y),wander(h)),k=ease(11.1,12.5,h)
        return {at:[mix(x/z,point[0],k),mix(y/z,point[1],k),mix(z*15,15,k)],eye:eyeOf(r)}
      }
-     if(m<0&&n>1)return {at:near_(n-1,leave[n-1]+m*6.2832/lap[n-1]),eye:eyeOf(clip.row(0))}
-     return flown(Math.max(0,m))
+     // before the first picture of its way and after the last one it goes round what hangs there
+     if(m<0&&n)return {at:near_(n-1,leave[n-1]+m*turn(n-1),s,hangs(clip.row(0),1)),eye:eyeOf(clip.row(0))}
+     if(m>T&&n<5)return {at:near_(n,(m-T)*turn(n),s,hangs(clip.row(T),1)),eye:eyeOf(clip.row(T))}
+     return flown(clamp(m/T)*T)
    }
-   const path=fly({t,eye,was:eyeOf(was),name:place>=0?'at'+place:(clip?beat?'home':'way':'plain')+n,aim,fresh:still||leap>=0&&dark===1||last.home!==!!beat||last.p!==undefined&&Math.abs(p-last.p)>.4,
+   const fresh=still||leap>=0&&dark===1||last.home!==!!beat||last.p!==undefined&&Math.abs(p-last.p)>.4
+   const path=fly({t,eye,was:eyeOf(was),name:place>=0?'at'+place:(clip?beat?'home':'way':'plain')+n+onward,aim,along:place>=0?t:moment*onward,rate:place>=0?1:Math.abs(p-last.p)*T/dt,frame:[X,Y],fresh,
      life:record?Math.min(4.5,.2+t-stay.since):place===0?6:place===4?6.4:place===5?1.2:place>0?8.4:n===0?3.2:beat?Math.min(beat<7?2.2:beat<strike?1.5:1.9,.15+beat-dawn):2.7})
    const {head,far}=path
-   last.p=p;last.home=!!beat
+   last.p=p;last.home=!!beat;last.onward=onward
    const figures=beat?clip?ring(disc,X,Y,beat):[]:clip?follow(X,Y,p,row,moment,n||1,T):plain(X,Y,p)
    // Behind words the dust and the stars keep back.
    const near=Math.round(p),words=towards(near===5?portrait?[0,.285,.62,.24]:[0,.083,.52,.14]:portrait?[0,.178*Y,.64,.42]:[(near%2?-.258:.245)*X,0,.27*X,.31],leaf?.words)
    const calmed=over*.88+(1-over)*(near<1?0:(portrait?[0,.5,.55,.35,.45,.30]:[0,.5,.35,.25,.55,.30])[near]*ease(near-(near===5?.12:.24),near-(near===5?.02:.04),p)*(1-ease(near+.02,near+.2,p)))
    const there=!clip?1:beat?ease(dawn,dawn+.7,beat):row[21],basis=mix(n>1||!clip?9:portrait?8.5:13,n===5?15:9,clip?ease(0,T,moment):1)
    const lead=mix(there*Math.min(1.7,Math.max(.40,(basis/far)**.55)),slim?.52:.46,over)
-   const centre=place>0&&place<5?seatOf(place,X,Y):[0,0],size=place>0&&place<5?sizeOf(place,X,Y):1
-   const across=Math.hypot(head[0]-centre[0],head[1]-centre[1])/size,flare=beat>strike-.12?ease(strike-.12,strike,beat)*Math.exp(-Math.max(0,beat-strike)*2.4):0
+   // What it goes round keeps its shadow, its glow and the grains that sank towards it until the flight has taken them over.
+   const about=last.about=place>0&&place<5?place:beat||record||place===0?0:last.about,hub=figures.find(f=>f.kind===about),[hx,hy,hz]=hub?.origin??[0,0,1]
+   const calm=(key,to,time)=>last[key]=fresh||last[key]===undefined?to:mix(last[key],to,1-Math.exp(-dt/time))
+   const across=hub?Math.hypot(head[0]-hx/hz,head[1]-hy/hz)*hz/sizeOf(about,X,Y):9,flare=beat>strike-.12?ease(strike-.12,strike,beat)*Math.exp(-Math.max(0,beat-strike)*2.4):0
    const o={t,p,mouse,frame:[X,Y],pixel:m/880,hover,dark,finish,beat,head,far,wake:path.wake,before:path.before,flow:path.flow,depth:row[22],
      lamp:[head[0]*far/unit,head[1]*far/unit,far/unit,1.5*ease(26,10,far)],stance:1,fx:[1,0,0],fy:[0,1,0],fz:[0,0,1],stand,
-     star:beat?ease(strike,strike+.9,beat)*(1+.17*Math.sin(t*1.3)+.07*Math.sin(t*3.1)):0,flare,behind:.7*ease(1.02,1.14,far/9)*Math.exp(-(across**4))*(size<1?1:0),
-     core:[centre[0]*9,centre[1]*9,9,size<1?ease(.5,4,t-stay.since):0],ember:3*(place>=0&&place<5?ease(0,1.6,t-stay.since):0),
+     star:beat?ease(strike,strike+.9,beat)*(1+.17*Math.sin(t*1.3)+.07*Math.sin(t*3.1)):0,flare,behind:.7*ease(1.02,1.14,far/9/hz)*Math.exp(-(across**4)),
+     core:[hx*9,hy*9,hz*9,calm('sunk',hub&&place>0?ease(.5,4,t-stay.since):0,.45)],ember:calm('ember',3*(place>=0&&place<5?ease(0,1.6,t-stay.since):0),.4),
      ...disc??{mid:[0,0,1],rho:1,ex:[1,0,0],ey:[0,1,0],ez:[0,0,1]},
      now:shown?.now??blank,next:shown?.next??blank,between:shown?.between??0,veil,plate,lift:raised,inside:clip&&!beat?1:0,lead,whole:0,
      right:row.slice(0,3),up:row.slice(3,6),ahead:row.slice(6,9),reach:row[12],dawn:row[35],shade:words,shaded:calmed,firm:over,

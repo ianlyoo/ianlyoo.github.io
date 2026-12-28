@@ -1,8 +1,8 @@
 import {film} from './heavens.js'
 import {seatOf,sizeOf} from './score.js'
 // The light is a body in the same space as everything else. While we stay it goes round the thing it looks at, on the way it flies
-// ahead of us, and wherever it is sent it swings over without a step. Its grains stay where it shed them: that is its tail.
-const {sin,cos,min,max,abs,exp}=Math
+// ahead of us, and wherever it is sent it sets off in the direction it is flying. Its grains stay where it shed them: that is its tail.
+const {sin,cos,min,max,abs,exp,log,hypot,atan2}=Math
 const spin=(a,x,y)=>[x*cos(a)-y*sin(a),x*sin(a)+y*cos(a)]
 // Seconds for one round at every place; and where in its round the light leaves it.
 export const lap=[12,10.8,11.6,10.8,6.6,13,4.6],leave=[2.6,2.5,2.4,2.8,.9,0]
@@ -41,6 +41,82 @@ export function chase(s,to,dt,w=4.6){
   const fall=exp(-w*dt)
   for(const i of [0,1]){const d=s[i]-to[i],c=(s[i+2]+w*d)*dt;s[i]=to[i]+(d+c)*fall;s[i+2]=(s[i+2]-w*c)*fall}
   return s
+}
+// Sent somewhere else, it sets off from where it is, in the direction it flies, on a way that meets its new one a moment later. Two things are seen of
+// a way: where the light goes on the screen, and its tail, which hangs in the space and is seen from wherever the eye has come to by then. What is a wide
+// turn in space may be a hairpin in either. So of all ways between here and there it takes the one that is the least bent in both.
+// now, speed: x, y, log of the distance; ahead(s): the same of its new way in s seconds, how fast, and the eye of that moment; shed: its last grains.
+const BEAT=1/12,AHEAD=34,TRAIL=22
+const curve=(p,k,f)=>{const u=1-f;return u*u*u*(u*u*p[k]+5*u*f*p[k+3]+10*f*f*p[k+6])+f*f*f*(10*u*u*p[k+9]+5*u*f*p[k+12]+f*f*p[k+15])}
+const bent=(ax,ay,bx,by)=>{const a=hypot(ax,ay)+1e-6,b=hypot(bx,by)+1e-6,x=ax/a-bx/b,y=ay/a-by/b;return (x*x+y*y)/((a+b)/2+.012)}
+export function route(now,speed,ahead,shed,[X,Y]){
+  const n=shed.length,W=new Float64Array((n+AHEAD)*3),drawn=new Float64Array(AHEAD*3),E=new Float64Array(AHEAD*13),G=new Float64Array(AHEAD*6),P=new Float64Array(18),Q=new Float64Array(AHEAD*2)
+  const hang=(to,o,i,x,y,l)=>{const z=exp(l),e=i*13,r=E[e+12]*z;for(let c=0;c<3;c++)to[o+c]=E[e+9+c]+(E[e+c]*x-E[e+3+c]*y)*r+E[e+6+c]*z}
+  shed.forEach((w,i)=>W.set(w,i*3))
+  for(let i=0;i<AHEAD;i++){
+    const {at,by,eye}=ahead(i*BEAT)
+    G.set(at,i*6);G.set(by,i*6+3);E.set([...eye.right,...eye.up,...eye.ahead,...eye.trip,eye.reach],i*13)
+    hang(drawn,i*3,i,...at)
+  }
+  // The two points in the middle of the way are free (a: how far they lie from the plainest way); the others follow from where it comes from and where it goes.
+  const lay=(J,a)=>{
+    const D=J*BEAT,g=J*6
+    for(let c=0;c<3;c++){
+      const from=now[c],to=G[g+c],q=from+speed[c]*D/3,r=to-G[g+3+c]*D/3
+      P[c]=from;P[3+c]=from+speed[c]*D/5;P[6+c]=.1*from+.6*q+.3*r+a[c];P[9+c]=.3*q+.6*r+.1*to+a[3+c];P[12+c]=to-G[g+3+c]*D/5;P[15+c]=to
+    }
+  }
+  // How much it is bent when it meets the new way after J beats. What is already worse than `enough` need not be known exactly.
+  const cost=(J,a,enough=1e9)=>{
+    lay(J,a)
+    let sum=0,dx=speed[0]*BEAT,dy=speed[1]*BEAT
+    for(const v of a)sum+=v*v*2
+    Q[0]=now[0];Q[1]=now[1]
+    for(let i=1;i<J+4;i++){
+      const x=Q[i*2]=i<J?curve(P,0,i/J):G[i*6],y=Q[i*2+1]=i<J?curve(P,1,i/J):G[i*6+1],ex=x-Q[i*2-2],ey=y-Q[i*2-1],l=hypot(ex,ey)
+      sum+=bent(dx,dy,ex,ey)+60*max(0,.02-l)+900*max(0,l-.1)**2+30*((ex-dx)**2+(ey-dy)**2)
+      if(i<J)sum+=400*max(0,abs(x)-X/2+.03,abs(y)-Y/2+.03)
+      dx=ex;dy=ey
+    }
+    if(sum>enough)return sum
+    // its tail, in the eyes of the moments to come
+    for(let i=0;i<J;i++)hang(W,(n+i)*3,i,Q[i*2],Q[i*2+1],curve(P,2,i/J))
+    for(let i=J*3;i<(J+9)*3;i++)W[n*3+i]=drawn[i]
+    for(let k=J+8;k>4&&sum<=enough;k-=3){
+      const e=k*13,r=E[e+12]
+      let px,py,qx,qy
+      for(let j=0;j<TRAIL&&n+k>=j;j++){
+        const o=(n+k-j)*3,u=W[o]-E[e+9],v=W[o+1]-E[e+10],w=W[o+2]-E[e+11],z=u*E[e+6]+v*E[e+7]+w*E[e+8]
+        if(z<1.5)break
+        const x=(u*E[e]+v*E[e+1]+w*E[e+2])/r/z,y=-(u*E[e+3]+v*E[e+4]+w*E[e+5])/r/z
+        if(j>1&&abs(qx)<X/2&&abs(qy)<Y/2)sum+=.4*(1-j/TRAIL)*bent(qx-px,qy-py,x-qx,y-qy)
+        px=qx;py=qy;qx=x;qy=y
+      }
+    }
+    return sum
+  }
+  const better=(w,rounds)=>{
+    const test=(J,a)=>{const c=cost(J,a,w.c);return c<w.c&&Object.assign(w,{J,a,c})}
+    for(;rounds>0&&w.step>.008;rounds--){
+      const {a,c}=w
+      for(let i=0;i<12;i++){const b=[...w.a];b[i>>1]+=(i&1?-1:1)*(i%6>3?2:1)*w.step;if(test(w.J,b))i|=1}
+      for(const J of [w.J-1,w.J+1])if(J>10&&J<26)test(J,w.a)
+      // what helped may help once more
+      for(let go=1;w.a!==a&&go<5&&test(w.J,w.a.map((v,i)=>v+go*(v-a[i])));go*=2);
+      if(c-w.c<.06*w.c)w.step/=2
+    }
+  }
+  // It may go straight there or swing out to any side, at first and later. The most promising ways are followed up.
+  const best=(ways,k)=>ways.sort((a,b)=>a.c-b.c).slice(0,k)
+  let ways=[]
+  for(const J of [12,16,20,24])for(let i=-1;i<24;i++){
+    const f=i*.7854,g=f+((i>>3)-1)*1.5708,a=i<0?[0,0,0,0,0,0]:[.5*cos(f),.5*sin(f),0,.5*cos(g),.5*sin(g),0]
+    ways.push({J,a,c:cost(J,a),step:.12})
+  }
+  for(const [k,rounds] of [[12,3],[3,16]]){ways=best(ways,k);ways.forEach(w=>better(w,rounds))}
+  const [{J,a}]=best(ways,1)
+  lay(J,a)
+  return {time:J*BEAT,at:s=>[0,1,2].map(c=>curve(P,c,s/(J*BEAT)))}
 }
 const KNOTS=40,BEND=1.5,MEMORY=11
 export const tail=film+`
@@ -96,49 +172,60 @@ void main(){
  color=vec4(flux*max(0.,exp(-dot(p,p)*4.5)-.011),1.);
 }`
 // Asked with every picture. eye: how the picture is seen (right, up, ahead, trip, reach); was: how it was seen a moment ago; name: what the light
-// is sent after; aim(s): where that was s seconds ago, as [x, y, distance], and the eye of that moment; life: how many seconds its tail lasts.
+// is sent after; aim(s): where that was s seconds ago, or will be, as [x, y, distance], and the eye of that moment; along: how far it has come on its
+// way, in seconds; life: how many seconds its tail lasts; frame: the size of the picture.
 export function lantern(){
   const wake=new Float32Array(KNOTS*4),before=new Float32Array(KNOTS*4)
-  let log=[],here,speed,off,slip,sent,clock=0,flow=0,span=0
+  let path=[],here,speed=[0,0,0],course,sent,clock=0,flow=0,span=0
   const flat=([x,y,z])=>[x*z,y*z,z]
   const lay=(e,[x,y,z])=>e.trip.map((o,i)=>o+(e.right[i]*x-e.up[i]*y)*e.reach+e.ahead[i]*z)
   const see=(e,w)=>{const d=w.map((v,i)=>v-e.trip[i]),on=a=>a[0]*d[0]+a[1]*d[1]+a[2]*d[2];return [on(e.right)/e.reach,-on(e.up)/e.reach,on(e.ahead)]}
-  return ({t,eye,was=eye,name,aim,life,fresh=false})=>{
-    const step=t-clock,dt=max(0,min(.1,step)),now=flat(aim(0).at)
+  // place on the screen and distance; the distance is counted in steps of the same look, twice as far after twice as near
+  const state=({at:[x,y,z]})=>[x,y,log(z)],pace=(f,s)=>{const a=state(f(s+.02)),b=state(f(s-.02));return b.map((v,i)=>(v-a[i])/.04)}
+  return ({t,eye,was=eye,name,aim,along=t,rate=1,life,frame:[X,Y],fresh=false})=>{
+    const step=t-clock,dt=max(0,min(.1,step))
     if(!here||fresh||step<-.01||step>1.5){
-      log=[]
-      for(let s=MEMORY;s>0;s-=1/30){const g=aim(s);log.push([t-s,lay(g.eye??eye,flat(g.at))])}
-      here=now;speed=[0,0,0];off=[0,0,0];slip=[0,0,0];span=life;sent=name
+      path=[]
+      for(let s=MEMORY;s>0;s-=1/30){const g=aim(s);path.push([t-s,lay(g.eye??eye,flat(g.at))])}
+      here=state(aim(0));speed=pace(aim,0);course=null;span=life;sent=name
     }else if(dt>0){
-      const k=1/dt
       if(name!==sent){
-        // it was on its way somewhere: from there and at that speed it swings over
-        const then=flat(aim(dt).at)
-        off=here.map((v,i)=>v+speed[i]*dt-now[i])
-        slip=speed.map((v,i)=>v-(now[i]-then[i])*k)
-      }else{
-        const w=2.7,fall=exp(-w*dt)
-        off=off.map((v,i)=>{const a=slip[i]+w*v;slip[i]=(slip[i]-w*a*dt)*fall;return (v+a*dt)*fall})
+        const to=state(aim(0)),v=pace(aim,0),next=here.map((o,i)=>o+speed[i]*dt)
+        // whoever is already on the new way just goes on
+        if(hypot(next[0]-to[0],next[1]-to[1],.3*(next[2]-to[2]))<.004&&hypot(speed[0]-v[0],speed[1]-v[1])<.06)course=null
+        else{
+          // its new way sets off slowly (flight.js): after s seconds it has come so far
+          const lag=.24*(1-min(1,rate)),far=s=>s-lag*(1-exp(-s/.24)),shed=[]
+          for(let s=6;s>0;s--){const q=path.filter(q=>q[0]<=t-dt-s*BEAT+.004).at(-1);if(q)shed.push(q[1])}
+          course={...route(here,speed,s=>{const m=far(s),g=aim(-m);return {at:state(g),by:pace(aim,-m),eye:g.eye??eye}},shed,[X,Y]),t:t-dt,along,lag}
+        }
+        sent=name
       }
-      const next=now.map((v,i)=>v+off[i])
-      next[2]=max(1.5,next[2])
-      speed=next.map((v,i)=>(v-here[i])*k)
+      let next
+      if(course){
+        // it leaves by the clock and arrives with its way
+        const {time,lag}=course,past=t-course.t,k=min(1,past/time),f=k*k*(3-2*k),s=past*(1-f)+(along-course.along+lag)*f
+        if(s>=time)course=null
+        else next=course.at(s)
+      }
+      next??=state(aim(0))
+      speed=next.map((v,i)=>(v-here[i])/dt)
       here=next
       span+=(life-span)*(1-exp(-dt/.6))
       flow+=dt/span
-      sent=name
     }
     clock=t
-    if(dt>0||!log.length)log.push([t,lay(eye,here)])
-    while(log.length>2&&t-log[1][0]>MEMORY)log.shift()
-    let k=log.length-1
+    const far=exp(here[2])
+    if(dt>0||!path.length)path.push([t,lay(eye,flat([here[0],here[1],far]))])
+    while(path.length>2&&t-path[1][0]>MEMORY)path.shift()
+    let k=path.length-1
     for(let j=0;j<KNOTS;j++){
       const then=t-span*(j/(KNOTS-1))**BEND
-      while(k>0&&log[k-1][0]>then)k--
-      const a=log[max(0,k-1)],b=log[k],f=b[0]>a[0]?max(0,min(1,(then-a[0])/(b[0]-a[0]))):1
-      const w=j?a[1].map((v,i)=>v+(b[1][i]-v)*f):log.at(-1)[1]
+      while(k>0&&path[k-1][0]>then)k--
+      const a=path[max(0,k-1)],b=path[k],f=b[0]>a[0]?max(0,min(1,(then-a[0])/(b[0]-a[0]))):1
+      const w=j?a[1].map((v,i)=>v+(b[1][i]-v)*f):path.at(-1)[1]
       wake.set(see(eye,w),j*4);before.set(see(was,w),j*4)
     }
-    return {head:[here[0]/here[2],here[1]/here[2]],far:here[2],wake,before,flow}
+    return {head:[here[0],here[1]],far,wake,before,flow}
   }
 }

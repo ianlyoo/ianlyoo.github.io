@@ -1,5 +1,5 @@
-import {renderer} from './optics.js'
-import {ease,handoff} from './score.js'
+import {renderer} from './optics.js?2'
+import {ease,handoff,seatOf,sizeOf} from './score.js'
 import {scoreSound} from './music.js'
 
 const $=s=>document.querySelector(s)
@@ -93,14 +93,16 @@ function paint(){
       section.querySelector('footer').style.opacity=ease(-.036,0,d)
     }
     for(const child of section.children){
-      if(child.matches('button,footer,a')||n===5)continue
+      if(child.matches('button,footer,div')||n===5)continue
       glide(child,-d*78)
     }
     if(section.matches('.project')){
-      const a=section.firstElementChild
-      Array.from(a.children).forEach((child,i)=>{
+      Array.from(section.firstElementChild.children).forEach((child,i)=>{
         const enter=ease(-.25+i*.03,-.1+i*.03,d)
         child.style.opacity=enter
+        // What can hardly be seen yet cannot be touched either.
+        const early=enter*shown<.5
+        if(child.href&&child.inert!==early)child.inert=early
         glide(child,(1-enter)*20-Math.max(0,d)*90)
       })
     }
@@ -113,6 +115,7 @@ function go(n,key=false){
   n=Math.max(0,Math.min(5,n))
   if(location.hash&&n!==index)history.replaceState(null,'',location.href.split('#')[0]+'#'+sections[n].id)
   index=n
+  over=false
   focus=key
   leap=Math.abs(n-p)>1.5?n:-1
   if(reduce.matches||!art){p=n;pace=0;leap=-1;stage(n)}
@@ -248,10 +251,8 @@ addEventListener('keydown',e=>{
     if(k==='Escape')$('#leave').click()
     return
   }
-  if(k===' '&&e.target.closest('a,button'))return
-  // Someone walking by keys stands at a place, not on its link; Enter still opens it.
-  if(k==='Enter'&&e.target===sections[index])sections[index].querySelector(':scope>a,:scope>button')?.click()
-  if(['ArrowDown','ArrowRight','PageDown',' '].includes(k))step(1,true)
+  if([' ','Enter'].includes(k)&&e.target.closest('a,button'))return
+  if(['ArrowDown','ArrowRight','PageDown',' ','Enter'].includes(k))step(1,true)
   else if(['ArrowUp','ArrowLeft','PageUp'].includes(k))step(-1,true)
   else if(k==='Home')go(0,true)
   else if(k==='End')go(5,true)
@@ -270,10 +271,10 @@ $('#next').onclick=e=>step(1,!e.detail)
 addEventListener('pointermove',e=>{
   if(e.pointerType==='touch'||reduce.matches)return
   move=[(e.clientX/innerWidth-.5)*.073,(e.clientY/innerHeight-.5)*.066]
-})
-document.querySelectorAll('.project a').forEach(a=>{
- a.onpointerenter=()=>over=true
- a.onpointerleave=()=>over=false
+  // The work one points at shines a little stronger, and so it does for its link.
+  const m=Math.min(innerWidth,innerHeight),frame=[innerWidth/m,innerHeight/m],near=index>0&&index<5
+  const [x,y]=near?seatOf(index,...frame):[0,0]
+  over=near&&(!!e.target.closest?.('.source')||Math.hypot((e.clientX-innerWidth/2)/m-x,(e.clientY-innerHeight/2)/m-y)<1.2*sizeOf(index,...frame))
 })
 addEventListener('resize',measure)
 document.fonts.ready.then(measure)

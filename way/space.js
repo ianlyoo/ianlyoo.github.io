@@ -174,7 +174,7 @@ export function space(gl){
     if(!shelf[name]){
       const it=shelf[name]={}
       const to=part==='open'?0:+part.slice(3),from=Math.max(0,to-1)
-      it.begun=reel(store,new URL(`space/${name}.reel`,import.meta.url),shape+'-'+from,shape+'-'+to).then(r=>{it.reel=r},e=>{console.warn('space',e.message);it.reel=null})
+      it.begun=reel(store,new URL(`space/${name}.reel?2`,import.meta.url),shape+'-'+from,shape+'-'+to).then(r=>{it.reel=r},e=>{console.warn('space',e.message);it.reel=null})
     }
     return begun?shelf[name].begun:shelf[name].reel
   }
