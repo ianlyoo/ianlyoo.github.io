@@ -15,8 +15,10 @@ if(coarse.matches)$('#begin span').textContent=$('#begin').dataset.swipe
 // pointed: the one the hand points at; held: the one an address led to, until the reader has been there (`landed`) and moves on.
 const record=$('#record'),sheet=$('.register'),told=[...record.querySelectorAll('.entry')],names=[...record.querySelectorAll('h2')],contents=[...record.querySelectorAll('.chapters a')]
 const sought=()=>{const e=document.getElementById(location.hash.slice(1));return record.contains(e)?e:null}
+// An address leads to the place that holds what it names.
+const place=()=>sections.indexOf(document.getElementById(location.hash.slice(1))?.closest('section'))
 let reading=false,from=5,at=-1,lit='',far=0,pointed=-1,held=-1,landed=false,small=16,gutter=0,opener
-let index=sought()?5:Math.max(0,sections.findIndex(s=>s.id===location.hash.slice(1)))
+let index=sought()?5:Math.max(0,place())
 // Seconds from one place to the next. The light sets off slowly and the way itself comes to rest: the hand only says where to.
 const legs=[0,7.6,6.,5.7,6.3,13.],overture=7
 // Every journey goes through a moment of darkness. Whoever leaps over more than one place comes out of it on the last way there.
@@ -188,7 +190,7 @@ function turn(){
   }
   dirty=true
   if(opening===reading)return
-  const here=sections.findIndex(s=>s.id===location.hash.slice(1)),leave=$('#leave'),was=p
+  const here=place(),leave=$('#leave'),was=p
   if(opening){
     from=index
     leave.setAttribute('href','#'+sections[from].id)

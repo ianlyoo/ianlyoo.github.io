@@ -80,13 +80,15 @@ p{color:var(--dim);font-size:clamp(17px,1.32vw,26px);letter-spacing:-.018em}
 .source svg,footer svg,.entry svg{width:1.1em;height:1.1em;transition:transform .45s}
 .source:hover svg,footer a[target]:hover svg,.entry a:hover svg{transform:translate(2px,-2px)}
 .project.reverse{align-items:flex-end}
+/* The earlier address of Quorum: it leads to the same place. */
+#zoomcheck{position:absolute;top:0}
 #end{text-align:center;align-items:center;padding:18dvh 5% 0}
 #end p{font:300 min(4.3vw,6.8dvh)/1.12 var(--title);letter-spacing:-.026em;color:var(--paper);text-wrap:balance}
 #end p>span{display:block}
 #end footer{position:absolute;bottom:var(--bottom);display:flex;gap:36px}
 .live.lit #period{color:transparent}
 @media(aspect-ratio > 1.25) and (min-height:700px){
- #zoomcheck{justify-content:flex-start;padding-top:32dvh}
+ #quorum{justify-content:flex-start;padding-top:32dvh}
  #investmcp{justify-content:flex-start;padding-top:24dvh}
 }
 @media(aspect-ratio < 1){
@@ -135,14 +137,14 @@ html:not(.lit) section{background:var(--still,none) center/cover no-repeat}
 html:not(.lit) canvas{opacity:0}
 html:not(.lit) #start{--still:url(sky/desktop-start.webp)}
 html:not(.lit) #culprit{--still:url(sky/desktop-culprit.webp)}
-html:not(.lit) #zoomcheck{--still:url(sky/desktop-zoomcheck.webp)}
+html:not(.lit) #quorum{--still:url(sky/desktop-zoomcheck.webp)}
 html:not(.lit) #investmcp{--still:url(sky/desktop-investmcp.webp)}
 html:not(.lit) #artemis{--still:url(sky/desktop-artemis.webp)}
 html:not(.lit) #end{--still:url(sky/desktop-end.webp)}
 @media(aspect-ratio < 1){
  html:not(.lit) #start{--still:url(sky/phone-start.webp)}
  html:not(.lit) #culprit{--still:url(sky/phone-culprit.webp)}
- html:not(.lit) #zoomcheck{--still:url(sky/phone-zoomcheck.webp)}
+ html:not(.lit) #quorum{--still:url(sky/phone-zoomcheck.webp)}
  html:not(.lit) #investmcp{--still:url(sky/phone-investmcp.webp)}
  html:not(.lit) #artemis{--still:url(sky/phone-artemis.webp)}
  html:not(.lit) #end{--still:linear-gradient(transparent 72%,#000b 88%),url(sky/phone-end.webp)}
