@@ -190,7 +190,7 @@ h3{font:300 clamp(28px,2.55vw,50px)/1.08 var(--title);letter-spacing:-.03em;text
 .entry a,.result,.entry .event{font-size:var(--small)}
 .entry a{min-height:40px;margin:.3em 1.7em 0 0}
 .result{display:flex;justify-content:space-between;gap:16px;color:var(--gold);text-wrap:pretty}
-.result>:last-child{color:var(--dim);white-space:nowrap;font-variant-numeric:tabular-nums}
+.result>:nth-child(2){color:var(--dim);white-space:nowrap;font-variant-numeric:tabular-nums}
 .entry .event{color:#aaaaae;line-height:1.44;margin-bottom:.8em}
 @media(max-width:849px){
  .leaf{display:block;padding:var(--head) var(--pad) 0}
